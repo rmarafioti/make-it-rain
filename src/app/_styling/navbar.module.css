@@ -1,0 +1,96 @@
+/* The navbar: desktop links, the logo, and the mobile bar and menu (Navbar.jsx). */
+.nav_icon {
+  margin-left: 4rem;
+  height: 80px;
+  width: auto;
+}
+
+.link_container {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.nav_link {
+  width: 120px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 28px;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+.nav_link:hover {
+  color: var(--foreground);
+  background: light-dark(rgb(236, 234, 234), var(--dm_background));
+  border-bottom: none;
+}
+
+/* The active link keeps its light gray highlight in both themes, so its text stays dark. */
+.active_link {
+  color: light-dark(var(--foreground), var(--background));
+  background: lightgray;
+}
+
+/* The phone bar, and the menu inside it, are hidden on desktop. */
+.mobile_nav {
+  display: none;
+}
+
+@media (max-width: 667px) {
+  .nav_menu,
+  .nav_icon {
+    display: none;
+  }
+
+  .mobile_nav {
+    position: fixed;
+    background-color: light-dark(var(--background), var(--dm_background));
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 1rem 2rem 1rem;
+    z-index: 1000;
+  }
+
+  /* The mobile menu's panel, right under the bar. It slides down to open: a one-row grid growing
+     from no height to the menu's, with the menu clipped as it grows. Closed, it is hidden once the
+     slide ends, so its links can't be reached. globals.css turns the slide off for reduced
+     motion. */
+  .menuPanel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    background-color: var(--background);
+    border-top: 1px solid lightgray;
+    transition:
+      grid-template-rows 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+
+  .menuPanelOpen {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    list-style: none;
+    text-align: center;
+  }
+
+  .menuItem {
+    display: flex;
+    flex-direction: column;
+  }
+}
