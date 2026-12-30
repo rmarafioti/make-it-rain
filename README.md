@@ -1,17 +1,6 @@
-# 3D Web Dev client website template
+# Let's Make It Rain
 
-The starting point for every new 3D Web Dev client website: a static Next.js site that renders the content its site owner manages in the 3D Web Dev Headless CMS, plus the pieces every site has (the accessibility menu and the contact form).
-
-## Start a new client website
-
-1. On GitHub, **Use this template** to create the client's repo.
-2. Fill every marker, as the CMS backend's `docs/deploy.md` → Onboarding a client website says:
-
-   ```sh
-   grep -rn --exclude-dir=node_modules --exclude-dir=cms 'FILL:' .
-   ```
-
-3. Rename or delete the scaffold elements (`featureOne` to `featureThree`, `FadeInSection`, `ResponsiveImage`, `ResponsiveThemeImage`, `usePhotoGallery`, the RSS feed and the newsletter signup) and replace the template images in `src/app/_data/photos.js` (the hero in the `frontend_scaffold` Cloudinary folder, the placeholders in `public/placeholders/`).
+The website of Mark Phinick, a B2B sales coach: a static Next.js site, made from the 3D Web Dev client website template. It will show the content Mark chooses to manage in the 3D Web Dev Headless CMS, wired in as the last step.
 
 ## Local setup
 
@@ -35,10 +24,12 @@ The site builds and renders with an empty `.env.local`: with `HEADLESS_CMS_API_U
 | `npm run lint`                    | ESLint                            |
 | `npm run format`                  | Prettier, run before every commit |
 
-CI (`.github/workflows/ci.yml`) runs lint and tests, and checks that `docs/cms/` matches client-kit.
+CI (`.github/workflows/ci.yml`) runs lint, the Prettier check, the tests and the build, and checks that `docs/cms/` matches client-kit.
 
 ## Docs
 
 - `CLAUDE.md`: architecture, conventions, testing and the review checklist.
 - `docs/cms/`: how the site talks to the CMS. Synced from client-kit; never edited here.
 - `docs/site.md`: this site's details, the abilities it uses and its quirks.
+- The brief, the audit checklist and the old site are kept outside this repo.
+- `src/_unused/README.md`: template files set aside until just before launch.

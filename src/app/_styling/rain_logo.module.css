@@ -1,0 +1,221 @@
+/* The hero's animated logo (RainLogo.jsx, which sets when each drop and streak starts). Lengths inside
+   the drawing are in its own units, 56 to the logo's width. Everything that isn't in the finished logo
+   is invisible unless its animation shows it, so with animations off (globals.css, reduced motion)
+   only the logo and the name are there.
+
+   Each animation starts at its own time less --skip, and all of it runs at --pace: narrow screens, where
+   the copy waits for it, play it faster. */
+
+/* As wide as a MediaRow's image. */
+.box,
+.box + * {
+  --skip: 0s;
+  --pace: 1;
+}
+
+.box {
+  display: flex;
+  flex: 0 0 304px;
+  justify-content: center;
+}
+
+/* The drops start above the drawing. */
+.picture {
+  width: 230px;
+  height: auto;
+  overflow: visible;
+}
+
+/* What moves does so from its own foot. */
+.rain,
+.streak,
+.bar,
+.last_drop {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.rain,
+.streak,
+.water,
+.last_drop {
+  fill: var(--raindrop);
+}
+
+.rain {
+  opacity: 0;
+  animation: fall calc(0.75s * var(--pace)) ease-in
+    calc((var(--start) - var(--skip)) * var(--pace)) backwards;
+}
+
+.streak {
+  opacity: 0;
+  animation: splash calc(0.5s * var(--pace))
+    calc((var(--start) - var(--skip)) * var(--pace));
+}
+
+/* The line the bars grow from: it spreads from under the first drop, in the middle, then fades as the
+   bars take it up. */
+.water {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    spread calc(0.5s * var(--pace)) ease-out
+      calc((1.22s - var(--skip)) * var(--pace)) backwards,
+    soak calc(0.7s * var(--pace)) ease-in
+      calc((2.95s - var(--skip)) * var(--pace)) backwards;
+}
+
+.bar {
+  --start: 2.6s;
+  fill: var(--logoBars);
+  animation: grow calc(1.2s * var(--pace)) cubic-bezier(0.2, 0.8, 0.3, 1)
+    calc((var(--start) - var(--skip)) * var(--pace)) backwards;
+}
+
+.bar:nth-of-type(2) {
+  --start: 2.75s;
+}
+
+.bar:nth-of-type(3) {
+  --start: 2.9s;
+}
+
+.last_drop {
+  animation: land calc(1.05s * var(--pace))
+    calc((3.35s - var(--skip)) * var(--pace)) backwards;
+}
+
+.name {
+  fill: var(--quiet);
+  font-family: var(--bodyFont);
+  font-size: 5.4px;
+  animation: show calc(0.9s * var(--pace)) ease-out
+    calc((4.25s - var(--skip)) * var(--pace)) backwards;
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-110px);
+  }
+  15% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5, 0.2);
+  }
+}
+
+/* Shoots up out of the ground, then breaks away and shrinks. */
+@keyframes splash {
+  0% {
+    opacity: 1;
+    transform: scale(0.5, 0.1);
+    animation-timing-function: ease-out;
+  }
+  45% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.5, 0.3);
+  }
+}
+
+@keyframes spread {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes soak {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Falls, squashes a little as it lands, and settles. */
+@keyframes land {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px);
+    animation-timing-function: ease-in;
+  }
+  15% {
+    opacity: 1;
+  }
+  62% {
+    transform: none;
+  }
+  74% {
+    transform: scale(1.12, 0.86);
+  }
+  88% {
+    transform: scale(0.97, 1.04);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The logo is on top here. The copy, the element after it, waits for the last drop, then fades in with
+   the name, 2.5 seconds in: the first half second is skipped and the rest runs in two thirds of the
+   time. */
+@media (max-width: 950px) {
+  .box,
+  .box + * {
+    --skip: 0.5s;
+    --pace: 0.667;
+  }
+
+  .box {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .box + * {
+    animation: appear calc(0.9s * var(--pace)) ease-out
+      calc((4.25s - var(--skip)) * var(--pace)) backwards;
+  }
+
+  .picture {
+    width: 190px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Already played (PlayOnce.jsx): the finished logo and all the copy, at once. */
+.finished *,
+.box.finished + * {
+  animation: none;
+}

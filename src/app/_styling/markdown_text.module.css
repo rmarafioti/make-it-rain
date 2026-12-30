@@ -1,0 +1,38 @@
+/* Text written in Markdown (MarkdownText.jsx): the articles and the FAQ's answers. */
+
+/* The full width and no more, so a wide table scrolls in its box instead of widening the text. */
+.text {
+  width: 100%;
+}
+
+/* A heading inside the text is set apart from the text above it, and stays close to its own. */
+.text h2,
+.text h3 {
+  margin-top: var(--stackGap);
+}
+
+.text blockquote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stackGap);
+  padding-left: 1.5rem;
+}
+
+.table_box {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table_box table {
+  border-collapse: collapse;
+}
+
+/* Wide enough to read: on a phone, a table with many columns scrolls instead of squeezing them. */
+.table_box th,
+.table_box td {
+  min-width: 9rem;
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}

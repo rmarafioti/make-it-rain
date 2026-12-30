@@ -1,0 +1,14 @@
+/* The rules FadeInSection needs, from src/app/globals.css. They hide every <section> until
+   FadeInSection adds "visible", so put them back only if every section uses it. */
+section {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0px);
+  transition:
+    opacity 1.5s ease-in,
+    transform 1s ease-in;
+}

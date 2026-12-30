@@ -1,41 +1,69 @@
-// The site's own images (not CMS content). The template's hero is in its frontend_scaffold
-// Cloudinary folder, the others are neutral placeholders in public/placeholders/. A client
-// website replaces each with its own image, in public/ or in its static image folder on
-// Cloudinary (docs/site.md), keeping real width, height and alt.
+// The site's own images, in public/images/, with their real width, height and alt text.
+export const markPhoto = {
+  src: "/images/mark-photo.png",
+  alt: "Mark Phinick",
+  width: 1254,
+  height: 1254,
+};
 
-// The home page hero: one image with a desktop and a mobile source (ResponsiveImage). Each source's
-// `sizes` is how wide it is shown, so the browser fetches a file that width: the 800px image
-// container on desktop, the page's width inside main's 1rem padding on phones. A new photo's entry
-// sets `sizes` to match how wide it is shown.
-export const heroPhoto = {
-  alt: "Picture of a 1980s desktop computer with the words 'pc view' overlayed ontop of the image",
-  desktop: {
-    src: "https://res.cloudinary.com/dzpne110u/image/upload/v1766331084/frontend_scaffold/pc_view_fm6skx.png",
-    height: 418,
-    width: 662,
-    sizes: "800px",
+// The old site's cover with its white background removed, so it suits both themes.
+export const bookCover = {
+  src: "/images/book-cover.webp",
+  alt: "Cover of When Deals Go Quiet by Mark Phinick",
+  width: 649,
+  height: 1147,
+};
+
+// The client logos, in pairs of a similar shape: the wide ones first, the boxy ones last. The files
+// are the old site's with the empty space around each logo trimmed off, so they can be sized to
+// look equal. The two "clear" ones also had a white background, removed so they suit the gray band.
+export const CLIENT_LOGOS = [
+  {
+    src: "/images/logo-google-cloud.png",
+    alt: "Google Cloud Security",
+    width: 1600,
+    height: 260,
   },
-  mobile: {
-    src: "https://res.cloudinary.com/dzpne110u/image/upload/v1766331102/frontend_scaffold/mobile_view_sh76yr.png",
-    height: 632,
-    width: 426,
-    sizes: "calc(100vw - 2rem)",
+  {
+    src: "/images/logo-experio.png",
+    alt: "Experio Labs",
+    width: 1501,
+    height: 429,
   },
-};
-
-// The navbar logo: one image with a light and a dark source (ResponsiveThemeImage).
-export const logo = {
-  alt: "Placeholder logo, home page",
-  srcLight: "/placeholders/logo-light.svg",
-  srcDark: "/placeholders/logo-dark.svg",
-  width: 179,
-  height: 118,
-};
-
-// The photo in the contact form's success modal.
-export const formPhoto = {
-  alt: "Placeholder photo",
-  src: "/placeholders/form-photo.svg",
-  width: 560,
-  height: 320,
-};
+  {
+    src: "/images/logo-kheiron.png",
+    alt: "Kheiron Medical Technologies",
+    width: 1597,
+    height: 398,
+  },
+  {
+    src: "/images/logo-verve-secureot.png",
+    alt: "Rockwell Automation SecureOT",
+    width: 1600,
+    height: 437,
+  },
+  {
+    src: "/images/logo-confiant-clear.png",
+    alt: "Confiant",
+    width: 435,
+    height: 150,
+  },
+  {
+    src: "/images/logo-aiden-clear.png",
+    alt: "Aiden Technologies",
+    width: 492,
+    height: 473,
+  },
+  {
+    src: "/images/logo-signal-and-cipher.png",
+    alt: "Signal and Cipher",
+    width: 600,
+    height: 600,
+  },
+  {
+    src: "/images/logo-anomali.png",
+    alt: "Anomali",
+    width: 600,
+    height: 600,
+  },
+];

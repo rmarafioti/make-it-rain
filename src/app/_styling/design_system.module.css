@@ -1,0 +1,224 @@
+/* The design system's shared pieces (_components/layout/, and the classes sections use directly).
+   Their values are the variables in globals.css: change one there and it changes everywhere. The
+   rules are in CLAUDE.md, Design system. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--stackGap);
+  width: 100%;
+  min-width: 0;
+}
+
+/* A band across the whole screen. Every second one is warm off-white: the change of background is what
+   separates the sections. The navbar and footer are off-white too (globals.css). */
+.section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: var(--sectionSpace) 1rem;
+}
+
+.section:nth-of-type(even) {
+  background: var(--bandBackground);
+}
+
+/* The hero, right under the navbar. */
+.section:first-of-type {
+  padding-top: 3rem;
+}
+
+/* The content width, or the full width on a narrower screen. */
+.section > .stack {
+  max-width: var(--contentWidth);
+}
+
+.media_row,
+.split_row {
+  display: flex;
+  align-items: center;
+  gap: var(--rowGap);
+  width: 100%;
+}
+
+.image_right {
+  flex-direction: row-reverse;
+}
+
+/* Two parts lined up at the top, the first 60% of the width and the second 40%. */
+.split_row {
+  align-items: flex-start;
+  gap: var(--splitGap);
+}
+
+.split_row > :first-child {
+  flex: 0 0 calc((100% - var(--splitGap)) * 0.6);
+}
+
+.split_row > :last-child {
+  flex: 0 0 calc((100% - var(--splitGap)) * 0.4);
+}
+
+.media_row > .image {
+  flex-shrink: 0;
+}
+
+/* The line under a headline: smaller than it, larger than the paragraph after it. */
+.subheader {
+  color: var(--heading);
+  font-family: var(--displayFont);
+  font-size: var(--subheaderSize);
+  line-height: 1.3;
+  /* Lines of similar length, so no word sits alone on the last one. */
+  text-wrap: balance;
+}
+
+/* A line that isn't a heading is lighter than one, so it belongs with the heading above it without
+   competing. */
+p.subheader {
+  font-weight: 500;
+}
+
+/* The booking button. The colors of every button ease in and out on hover. */
+.button {
+  transition:
+    background-color 0.3s ease-in-out,
+    border-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+  padding: var(--buttonPadding, 0.8rem 1.75rem);
+  border: 1px solid var(--action);
+  color: var(--onAction);
+  background: var(--action);
+  border-radius: var(--buttonRadius);
+  font-size: 1.1em;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--actionHover);
+  background: var(--actionHover);
+}
+
+/* "Buy the Book" and the topic buttons on /blog: an outline, so they come second to the booking
+   button. */
+.button_secondary {
+  border-color: var(--link);
+  color: var(--link);
+  background: none;
+}
+
+.button_secondary:hover {
+  border-color: var(--link);
+  color: var(--heading);
+  background: var(--lightBlue);
+}
+
+/* The phone bar's size, and the topic buttons'. */
+.button_compact {
+  --buttonPadding: 0.5rem 1rem;
+  font-size: 1em;
+  white-space: nowrap;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+}
+
+/* A large light blue icon at the right, behind the ends of the first lines: the handshake, the lightbulb
+   and the speech bubbles on the landing page, the lightbulb on /blog and the question mark on the FAQ
+   page. Its top is level with the top of the heading's letters. Phones don't show it. */
+.icon_behind {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--stackGap);
+  width: 100%;
+}
+
+/* :where() adds no weight, so an icon's own class can change any of this. */
+:where(.icon_behind) > svg {
+  position: absolute;
+  top: 0.5em;
+  right: 5rem;
+  z-index: -1;
+  width: 9em;
+  height: 12em;
+  color: var(--lightBlue);
+}
+
+/* The global reset removes the space list markers sit in. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-left: 1.5rem;
+}
+
+.plain_list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stackGap);
+  list-style: none;
+}
+
+/* The content width plus the page's side padding and a scrollbar: below it two things don't fit
+   side by side. */
+@media (max-width: 950px) {
+  :where(.icon_behind) > svg {
+    right: 0;
+  }
+
+  .media_row,
+  .image_right,
+  .split_row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .split_row {
+    gap: var(--rowGap);
+  }
+
+  .split_row > :first-child,
+  .split_row > :last-child {
+    flex: none;
+  }
+}
+
+@media (max-width: 950px) {
+  /* The copy's lines join the image in one column, so the heading can go above it. */
+  .heading_first {
+    gap: var(--stackGap);
+  }
+
+  .heading_first > .stack {
+    display: contents;
+  }
+
+  .heading_first > .stack > :first-child {
+    order: -1;
+  }
+}
+
+/* Phones. A button is as wide as the text, except the compact ones. */
+@media (max-width: 667px) {
+  /* The text fills the width here, so an icon behind it distracts from the words. */
+  .icon_behind > svg {
+    display: none;
+  }
+
+  /* Fills the width, like the copy under it: lines of similar length look short here. */
+  p.subheader {
+    text-wrap: pretty;
+  }
+
+  .button:not(.button_compact) {
+    --buttonPadding: 0.8rem 1rem;
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,44 @@
+/* A video's picture button and player (VideoPlayer.jsx). */
+.button {
+  position: relative;
+  /* Undoes the global button's fixed width and padding. */
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  cursor: pointer;
+  /* The raindrop's size follows the video's width (cqw). */
+  container-type: inline-size;
+}
+
+.thumbnail {
+  /* YouTube's hqdefault file is 4:3 with black bars above and below the 16:9 picture: this crops
+     them. */
+  object-fit: cover;
+}
+
+/* The play button: the logo's raindrop at the top right, clear of the faces in the middle of the pictures.
+   The whole picture can be clicked. */
+.play {
+  --playWidth: clamp(2.5rem, 7cqw, 3.75rem);
+  position: absolute;
+  top: calc(var(--playWidth) * 0.4);
+  right: calc(var(--playWidth) * 0.4);
+  width: var(--playWidth);
+  height: auto;
+  color: var(--raindrop);
+  transition: color 0.3s ease-in-out;
+}
+
+/* Navy in both themes, since the drop is light blue in both. */
+.play_icon {
+  fill: #0a1c3d;
+}
+
+.button:hover .play {
+  color: color-mix(in srgb, var(--raindrop), black 20%);
+}
+
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}

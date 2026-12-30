@@ -1,2 +1,5 @@
 # Synced unchanged from client-kit: never edited or reformatted here, or CI's drift check fails.
 docs/cms/
+
+# The articles: Mark's own text, never reformatted.
+src/app/_data/articles/

@@ -1,4 +1,4 @@
-/* Global styles: the reset, the theme, the accessibility menu's settings, and the base element
+/* Global styles: the reset, the theme, and the base element
    styles shared by every page. */
 * {
   box-sizing: border-box;
@@ -10,52 +10,83 @@
 :root {
   /* The theme: each colour that differs in the dark theme is written once, as
      light-dark(<light>, <dark>). The browser picks the half matching color-scheme below. */
-  --background: light-dark(#ffffff, #0a0a0a);
-  --foreground: light-dark(#171717, #ededed);
-  --dm_background: #3b3840;
+  --background: light-dark(#ffffff, #0e1219);
+  --foreground: light-dark(#1f2733, #e8e6e2);
+  /* Details beside the text: an article's date. */
+  --quiet: light-dark(#5a6272, #a8aeba);
+  /* The navbar, every second section and the footer: a warm off-white. */
+  --bandBackground: light-dark(#f7f4ef, #1a1d24);
+  /* Headings, subheaders and the small icons. */
+  --heading: light-dark(#17325f, #dce8ff);
+  /* What can be clicked: the filled buttons, with the color of their words and their darker hover,
+     and the links. */
+  --action: light-dark(#134797, #6fa3f5);
+  --onAction: light-dark(#ffffff, #0a1c3d);
+  --actionHover: light-dark(#0d3473, #5a90e6);
+  --link: light-dark(#134797, #82b1ff);
+  /* The bubbles and the large icons behind text. */
+  --lightBlue: light-dark(#b5dcf7, #1d4a75);
+  /* The logo, in blues close to the original's (icon.svg has the same ones). The raindrop's is also the
+     navbar's indicator line. */
+  --logoBars: light-dark(#1d3f7a, #e3ecff);
+  --raindrop: #46b5e8;
+  /* The navbar's shadow, which lifts it off the page scrolling under it: a warm brown, from the
+     navbar's own off-white, in three layers, each wider and softer, so it fades out smoothly. Black
+     in the dark theme. */
+  --navShadow:
+    0 1px 3px light-dark(rgb(92 72 40 / 0.12), rgb(0 0 0 / 0.5)),
+    0 4px 12px light-dark(rgb(92 72 40 / 0.09), rgb(0 0 0 / 0.45)),
+    0 10px 30px light-dark(rgb(92 72 40 / 0.08), rgb(0 0 0 / 0.4));
+  /* Thin lines: in the phone menu and in tables. */
+  --line: light-dark(#d9d4ca, #3a3f4a);
 
-  /* The site's fonts: --font-outfit is set on <html> by layout.js. Two variables, so a site can
-     give its headings their own font; every rule that names a font uses one of them. */
-  --displayFont: var(--font-outfit), serif;
-  --bodyFont: var(--font-outfit), serif;
+  /* The site's fonts, set on <html> by layout.js: Bitter for headings and subheaders, Libre
+     Franklin for the rest. Every rule that names a font uses one of these two. */
+  --displayFont: var(--font-bitter), serif;
+  --bodyFont: var(--font-libre-franklin), sans-serif;
 
-  /* The accessibility menu's text size: 1, or larger on the page content (main) below. */
-  --textScale: 1;
+  /* The design system (CLAUDE.md, Design system). Layout: one content width, the space above
+     and below a section's content, between stacked items, and between an image and its copy. */
+  --contentWidth: 900px;
+  /* The longest line of running text: about 80 characters at any text size. */
+  --textWidth: 37em;
+  --sectionSpace: 5rem;
+  --stackGap: 1rem;
+  --rowGap: 2rem;
+  /* Between the two parts of a SplitRow. */
+  --splitGap: 4rem;
+
+  /* Every button's corners, close to the roundness of the bubbles and icons. */
+  --buttonRadius: 12px;
+
+  /* Text sizes, largest to smallest: 44px, 32px, 23px and 18px. The headline is the largest that
+     keeps the hero's three lines whole beside the photo. */
+  --headlineSize: 2.45em;
+  --headingSize: 1.78em;
+  --subheaderSize: 1.28em;
+  --copySize: 1.125rem;
 }
 
-/* The theme follows the device, unless the visitor chose one in the accessibility menu (data-theme
-   on <html>, _lib/accessSettings.js). */
+/* The theme follows the device. */
 :root {
   color-scheme: light dark;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
+/* A link to a section scrolls there smoothly (not for visitors who ask for less motion, below), and
+   stops below the fixed navbar, not behind it. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
+/* A link to a part of a section leaves some space above it. */
+main :not(section)[id] {
+  scroll-margin-top: 2rem;
 }
 
-/* The accessibility menu's other settings (data- attributes on <html>, _lib/accessSettings.js).
-   Both apply to the page content only: the navbar and footer keep their size and font. A font
-   size in px inside main is written calc(<size> * var(--textScale)); a size in em already scales
-   with main's own. */
-:root[data-font-size="2"] main {
-  --textScale: 1.125;
-}
-
-:root[data-font-size="3"] main {
-  --textScale: 1.25;
-}
-
-:root[data-font-size="4"] main {
-  --textScale: 1.375;
-}
-
-:root[data-plain-font] main {
-  --displayFont: Arial, Verdana, sans-serif;
-  --bodyFont: Arial, Verdana, sans-serif;
+/* The fixed navbar's height. */
+body {
+  padding-top: 100px;
 }
 
 html,
@@ -70,17 +101,26 @@ body {
   font-family: var(--bodyFont);
 }
 
-h1 {
-  font-family: var(--displayFont);
-  font-size: 2.5em;
-  margin-bottom: 2rem;
-}
-
+/* No margins: the gap of the stack a heading is in keeps it close to what follows. */
+h1,
 h2,
 h3 {
+  color: var(--heading);
   font-family: var(--displayFont);
-  font-size: 2.5em;
-  margin-bottom: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: var(--headlineSize);
+}
+
+h2 {
+  font-size: var(--headingSize);
+}
+
+h3 {
+  font-size: var(--subheaderSize);
 }
 
 p,
@@ -89,16 +129,86 @@ button {
   font-size: 1em;
 }
 
+main p,
+main li,
+main figcaption {
+  max-width: var(--textWidth);
+  /* Keeps a single word from ending up alone on the last line, where the browser can. */
+  text-wrap: pretty;
+}
+
 a {
   color: inherit;
 }
 
+/* A thin underline a little below the words, thicker on hover. */
+main a,
+footer a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+main a:hover,
+footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* An article's title looks like the other headings, since "Read more" under it shows there is a link.
+   On hover, or reached by keyboard, it turns blue and an underline grows under it from left to right,
+   line after line. The underline is a background, since a real one can't grow. */
+main :is(h1, h2, h3) a {
+  color: inherit;
+  text-decoration-line: none;
+  background: linear-gradient(var(--link), var(--link)) no-repeat left bottom /
+    0 2px;
+  transition:
+    background-size 0.5s ease-out,
+    color 0.5s ease-out;
+}
+
+main :is(h1, h2, h3) a:is(:hover, :focus-visible) {
+  color: var(--link);
+  background-size: 100% 2px;
+}
+
+/* The "Skip to Content" link: off screen until it is reached by keyboard. */
+.skip_link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip_link:focus {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  background: var(--background);
+}
+
+/* A heading for screen readers and search engines only. */
+.visually_hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Fixed, so it stays in view. body and html leave room for its height, below. */
 nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 900;
+  width: 100%;
+  background: var(--bandBackground);
   display: flex;
   flex-direction: row;
-  padding: 2rem 0rem 2rem 0rem;
+  padding: 1.7rem 0;
   align-items: center;
-  border-bottom: 1px solid lightgray;
+  box-shadow: var(--navShadow);
 }
 
 footer {
@@ -106,7 +216,7 @@ footer {
   flex-direction: column;
   align-items: center;
   padding: 2rem 1rem 2rem 1rem;
-  border-top: 1px solid lightgray;
+  background: var(--bandBackground);
 }
 
 main {
@@ -115,37 +225,14 @@ main {
   flex-direction: column;
   align-items: center;
   justify-items: center;
-  animation: fadeIn 2s ease-in-out;
   width: 100%;
   min-height: 100vh;
-  padding: 6rem 1rem 6rem 1rem;
-  /* The accessibility menu's text size and font (above) take effect from here. */
   font-family: var(--bodyFont);
-  font-size: calc(1rem * var(--textScale));
+  font-size: var(--copySize);
+  line-height: 1.5;
   /* A word too long for its line at the largest text size breaks rather than spilling out of its
      box. Words that fit are never broken. */
   overflow-wrap: break-word;
-}
-
-section {
-  width: 800px;
-  text-align: left;
-  opacity: 0;
-  transform: translateY(40px);
-}
-
-section.visible {
-  opacity: 1;
-  transform: translateY(0px);
-  transition:
-    opacity 1.5s ease-in,
-    transform 1s ease-in;
-}
-
-@media (max-width: 800px) {
-  section {
-    width: 100%;
-  }
 }
 
 @keyframes fadeIn {
@@ -174,9 +261,36 @@ button {
 }
 
 /* responsive */
-@media (max-width: 667px) {
+/* Less space around sections once they stack (design_system.module.css uses the same width). */
+@media (max-width: 950px) {
+  :root {
+    --sectionSpace: 3.5rem;
+  }
+}
+
+/* The phone bar inside nav is fixed itself (navbar.module.css). */
+@media (max-width: 1230px) {
   nav {
-    border-bottom: none;
+    position: static;
+    padding: 0;
+    box-shadow: none;
+  }
+  /* The phone bar's height. */
+  body {
+    padding-top: 78px;
+  }
+  html {
+    scroll-padding-top: 78px;
+  }
+}
+
+@media (max-width: 667px) {
+  /* The headline shrinks with the screen, so the hero's longest line stays on one line down to a
+     360px phone. The headings under it are smaller too, so it stays the largest. */
+  :root {
+    --headlineSize: clamp(1.4em, calc((100vw - 2rem) / 12.8), 2.45em);
+    --headingSize: 1.35em;
+    --subheaderSize: 1.17em;
   }
   footer {
     width: 100%;
@@ -184,7 +298,6 @@ button {
   }
   main {
     width: 100%;
-    padding: 2rem 1rem 6rem 1rem;
   }
   form {
     width: 100%;
@@ -192,7 +305,7 @@ button {
 }
 
 /* For visitors who ask for less motion: no fades or slides anywhere. The menus open and close at
-   once, and FadeInSection's sections show at once. */
+   once. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
