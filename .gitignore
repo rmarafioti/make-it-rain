@@ -40,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# The client's documents, kept only on Rich's computer. This repo is public: never commit them.
+# private/ has the website review, search numbers, launch details and progress notes; brief.md the
+# decisions, audit.md the checklist, and source/ the old site.
+/docs/private/
+/docs/brief.md
+/docs/audit.md
+/docs/source/

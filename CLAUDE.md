@@ -1,16 +1,15 @@
-# CLAUDE.md — <!-- FILL: the website's name -->
+# CLAUDE.md — Let's Make It Rain
 
 @docs/cms/client-website.md
 @docs/site.md
-
-**Template or client website:** run `git remote get-url origin` first.
-
-- **`rmarafioti/frontend_scaffold`:** this is the template every new 3D Web Dev client website starts from (Use this template on GitHub). You are maintaining the template: keep every `FILL:` marker, keep the placeholders generic, and never add anything one site needs. A rule changed here reaches only repos made after it, never an existing client repo. This file and `docs/site.md` are written from the CMS backend's session (`rmarafioti/3d_wd_backend`, `CLAUDE.md` → Documentation Sync); the code is written here.
-- **Any other repo:** this is a new client website made from the template. Before any other work, fill every marker (`grep -rn --exclude-dir=node_modules --exclude-dir=cms 'FILL:' .`) as the backend's `docs/deploy.md` → Onboarding a client website, path B step 4 says, then delete this paragraph.
+@docs/brief.md
+@docs/private/progress.md
 
 ## Project Overview
 
-<!-- FILL: one paragraph: the site, its URL, who it is for, and which of its content the site owner manages in the CMS (posts, a gallery, or none yet). -->
+The new website for Mark Phinick, a B2B sales coach, rebuilt from his old Squarespace site at `https://www.letsmakeitrain.net`. `docs/brief.md` says what to build and in what order, and overrides this file where the two differ; if the brief and Rich disagree, Rich wins and the brief is updated. The old site is in `docs/source/`. Nothing is managed in the CMS yet: it is wired in as the last step, for the sections Mark chooses. Until then the site's content is in its code, and what follows about the CMS describes that last step.
+
+**This repo is public.** The client's documents are in `.gitignore` and exist only on Rich's computer: `docs/private/` (the website review, search numbers, launch details, progress notes), `docs/brief.md`, `docs/audit.md` and `docs/source/`. They are never committed, or quoted in a committed file. What the client has decided, been asked or still has to send goes in those files, never in this one, a code comment, a commit message or a pull request.
 
 The site owner manages part of the site's content in the 3D Web Dev Headless CMS. This site fetches that content from the CMS's public API and renders it. Everything else on the site (pages, layout, styling, its own images) lives in this repo.
 
@@ -20,20 +19,22 @@ The site owner manages part of the site's content in the 3D Web Dev Headless CMS
 
 This site has no login, no database, no user accounts and no stored user data. Its connection to the CMS is specced in full in `docs/cms/` (the base, `client-website.md`, plus a doc per ability), and what is particular to this site in `docs/site.md`.
 
-Production: this site runs on Vercel at <!-- FILL: the production URL -->. The CMS API runs at `https://api.3dwebdev.com`.
+Production: this site runs on Vercel at `https://www.letsmakeitrain.net`. The CMS API runs at `https://api.3dwebdev.com`.
 
 ## Site Details
 
-This site's details (URL, Vercel project, media and static folders, pages, the contact form's fields and photos), the abilities it uses and its quirks are in `docs/site.md`.
+This site's details (URL, Vercel project, media and static folders, pages), the abilities it uses and its quirks are in `docs/site.md`.
 
 ## Tech Stack Summary
 
 - Framework: Next.js (current stable, App Router) / JavaScript
 - Rendering: static. Server Components by default; CMS content is fetched at build/regeneration time.
 - CMS data: one `server-only` `cmsFetch()` plus a `getX()` function per resource, and `src/app/api/revalidate/route.js` for on-demand revalidation
-- Contact form: a server action, `_lib/sendContactMessage.js`, sending through the CMS from the server (`docs/cms/contact.md`), which emails the site owners; an optional photo picker shrinks photos in the browser
-- Images: `next/image`. CMS images come from this site's upload folder in 3DWD's Cloudinary account; the site's own images live in `public/` or in its own Cloudinary folder.
-- Newsletter (scaffold element): a server action, `_lib/subscribeToNewsletter.js`, adding subscribers through Buttondown's API from the server; an RSS feed at `/feed.xml` for the vendor to watch
+- Contact form and newsletter: none. The template's are set aside in `src/_unused/`
+- Images: `next/image`. CMS images come from this site's upload folder in 3DWD's Cloudinary account; the site's own images live in `public/images/`.
+- Videos: the introduction is the site's own file in `public/videos/`, the others are on YouTube. `VideoPlayer.jsx` loads either only on click
+- RSS feed: `/feed.xml`, kept with the CMS code, empty and not linked until the CMS is wired in
+- Articles: Markdown files in `_data/articles/`, rendered with `react-markdown` and `remark-gfm` (tables) when the site is built
 - Icons: `react-icons`
 - Testing: Vitest
 - Hosting: Vercel, in 3DWD's Vercel Pro team (Hobby is non-commercial only, and client sites pay a hosting fee)
@@ -43,57 +44,81 @@ This site's details (URL, Vercel project, media and static folders, pages, the c
 ```
 root
 ├── src/
+│   ├── _unused/                  *template files set aside until just before launch, then deleted (its README.md)
 │   ├── test/
 │   │   ├── setup.js              *stubs server-only; sets the HEADLESS_CMS_* and BUTTONDOWN_API_KEY vars to undefined before each test
 │   │   └── helpers.js            *mockFetch (the only fake network) and other edge helpers
 │   └── app/
 │       ├── _components/          *all one-time and reusable components
 │       │   ├── CurrentYear.jsx   *the footer's copyright year: the build year while hydrating, then the visitor's
-│       │   ├── accessibility/    *AccessMenu.jsx and Toggle.jsx (standard on every site)
-│       │   ├── forms/            *ContactForm.jsx and FormModal.jsx (standard on every site); PhotoPicker.jsx (scaffold element, in the contact form); NewsletterForm.jsx (scaffold element, in the Footer)
-│       │   ├── FadeInSection.jsx *scaffold element: a section that fades in when scrolled into view
-│       │   ├── ResponsiveImage.jsx      *scaffold element: one image, a desktop and a mobile source
-│       │   └── ResponsiveThemeImage.jsx *scaffold element: one image, a light and a dark source
+│       │   ├── articles/         *ArticleList (the topic buttons and list, a Client Component), ArticleDate, AboutMark (the same few lines at the end of every article)
+│       │   ├── landing/          *the landing page, one Server Component per section: Hero (its picture is RainLogo, the animated logo), Proof, HowIHelp, Testimonials, Videos, SalesInsights, Book, MeetMark
+│       │   ├── layout/           *the design system's components: Section, Stack, MediaRow, SplitRow, BookingButton
+│       │   ├── FaqList.jsx       *the FAQ page's questions, each opening its answer on a click
+│       │   ├── HoldInPlace.jsx  *keeps a clicked FAQ question still while the answer above it closes (a Client Component)
+│       │   ├── MarkdownText.jsx  *Markdown to elements, for the articles and the FAQ's answers
+│       │   ├── PlayOnce.jsx     *plays the hero's animation on the first visit to the landing page only (a Client Component)
+│       │   ├── QuestionBubbles.jsx *the FAQ page's large icon
+│       │   ├── StructuredData.jsx *JSON-LD for search engines and AI tools
+│       │   ├── ExternalLink.jsx  *a link to another website, in a new tab
+│       │   └── VideoPlayer.jsx   *a video's picture that becomes the player on click: the site's own file or YouTube
 │       ├── _data/
-│       │   ├── photos.js         *the site's own photos (placeholders in the template)
+│       │   ├── articles.js       *every article, newest first (address, titles, description, date, topic), the topics, and the three on the landing page
+│       │   ├── articles/         *each article's full text, <slug>.md, never reformatted
+│       │   ├── faqs.js           *the FAQ page's questions and answers
+│       │   ├── links.js          *the booking, FAQ, book, playlist and LinkedIn addresses, and the menu's links (navbar and footer)
+│       │   ├── logoPaths.js      *the logo's shapes, for the navbar, the hero and the videos' play button
+│       │   ├── photos.js         *the site's own images: Mark's photo, the book cover, the client logos
+│       │   ├── testimonials.js   *the client testimonials
+│       │   ├── videos.js         *the videos: the site's own introduction and the YouTube ones
+│       │   ├── structuredData.js *who Mark is and what the business does, carried over from the old site, each article's, and the FAQ page's
 │       │   └── site.js           *the site's name, description and production URL (layout metadata and the feed)
-│       ├── _hooks/               *client-only UI hooks: useAccessSettings (the accessibility menu's state), useModal, useVisibility, usePhotoGallery (scaffold element)
-│       ├── _layout/              *Navbar.jsx and Footer.jsx
+│       ├── _hooks/
+│       │   └── useCurrentSection.js *the id of the section in view, for the navbar's indicator line
+│       ├── _layout/              *Navbar.jsx, Logo.jsx, NavIndicator.jsx (its sliding line), Footer.jsx and NavLink.jsx (their menu links)
 │       ├── _lib/
-│       │   ├── accessSettings.js *the accessibility menu's settings: read and saved in localStorage, applied as data- attributes on <html>
 │       │   ├── cmsFetch.js       *the only place the CMS API is called (server-only)
 │       │   ├── getPosts.js       *scaffold element (with the feed): the posts list, as docs/cms/posts.md specs it
-│       │   ├── buildFeed.js      *scaffold element: the posts as RSS 2.0, one teaser item per post, guid = the post's id
-│       │   ├── isEmail.js        *the email check shared by the contact form and the newsletter signup
-│       │   ├── validateContactMessage.js *the contact form's field checks, in the browser and on the server
-│       │   ├── shrinkPhoto.js    *scaffold element (with the photo picker): a photo shrunk in the browser to a 1600 px jpg
-│       │   ├── sendContactMessage.js *server action: the only place a contact message is sent, through the CMS
-│       │   └── subscribeToNewsletter.js *scaffold element, server action: the only place a newsletter subscriber is added
+│       │   ├── readArticleText.js *an article's Markdown text, read at build time (server-only)
+│       │   ├── relatedArticles.js *the two articles suggested at the end of an article
+│       │   └── buildFeed.js      *scaffold element: the posts as RSS 2.0, one teaser item per post, guid = the post's id
 │       ├── _styling/             *all module.css files
 │       ├── api/
 │       │   └── revalidate/
 │       │       └── route.js      *POST only: checks the webhook secret, expires the "cms" tag
-│       ├── featureOne/ … featureThree/ *scaffold elements: placeholder pages, renamed or deleted per site
+│       ├── blog/
+│       │   ├── page.js           *Sales Insights: every article
+│       │   └── [slug]/page.js    *an article, one static page for each in articles.js
+│       ├── enterprise-deal-coaching-faq/
+│       │   └── page.js           *the FAQ page
 │       ├── feed.xml/
 │       │   └── route.js          *scaffold element: GET /feed.xml, static, refreshed with the "cms" tag
+│       ├── icon.svg              *the browser tab's icon, the logo; favicon.ico is the same for older browsers
 │       ├── globals.css           *global styling, the theme variables
-│       ├── layout.js             *root layout (the font, the applyAccessSettings script, Navbar, AccessMenu, Footer, site-wide metadata)
+│       ├── layout.js             *root layout (the fonts, Navbar, Footer, site-wide metadata)
+│       ├── opengraph-image.jpg   *the picture shown with shared links, on every page (its alt text in opengraph-image.alt.txt)
+│       ├── not-found.js          *the page for an address that doesn't exist, with links back
+│       ├── robots.js             */robots.txt
+│       ├── sitemap.js            */sitemap.xml: the articles come from articles.js; add any other new page to its PATHS
 │       └── page.js               *home page
-├── public/                       *the site's own static files and images (or host its images on Cloudinary)
-│   └── applyAccessSettings.js    *applies the saved accessibility settings to <html> before the first paint (blocking script in <head>)
+├── public/                       *the site's own static files, its images in images/ and its video in videos/
 ├── docs/
 │   ├── cms/                      *synced unchanged from client-kit, never edited here
+│   ├── source/                   *gitignored: the old site, its text, HTML, images and files, never edited here
+│   ├── private/                  *gitignored: the review, search numbers, launch details and progress notes
+│   ├── brief.md                  *gitignored: what to build, in what order, and the decisions made
+│   ├── audit.md                  *gitignored: how to check the finished site against the brief
 │   └── site.md                   *this site's details, the abilities it uses, its quirks
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                *copied unchanged from client-kit's templates/ci.yml: jobs cms (drift) and check (lint, Prettier check, test, build)
 ├── .env.example                  *the HEADLESS_CMS_* and BUTTONDOWN_API_KEY names, empty values
 ├── .gitignore                    *create-next-app's, plus !.env.example so the example is committed
-├── .prettierignore               *docs/cms/, so npm run format never reformats the synced docs
+├── .prettierignore               *docs/cms/ and the article texts, which npm run format leaves alone
 ├── .prettierrc
 ├── eslint.config.mjs             *ESLint (Next.js config), run with npm run lint
 ├── jsconfig.json                 *the `@/*` → `src/*` import alias
-├── next.config.mjs               *images.remotePatterns: only this site's Cloudinary folders; the Server Action body limit (4mb, for photos)
+├── next.config.mjs               *images.remotePatterns: this site's CMS folders and YouTube's thumbnails; the redirects from old addresses; the Server Action body limit (4mb, for the set-aside contact form)
 ├── vitest.config.mjs             *node environment, @ → src alias, setup file, mocks and stubs reset per test
 ├── AGENTS.md                     *Next.js agent notes, written and re-added by `next dev`
 ├── CLAUDE.md                     *project context, loaded automatically every session
@@ -120,25 +145,46 @@ Set up once in the template, then kept by every repo made from it:
 - **`.prettierignore`:** list `docs/cms/`, so `npm run format` never reformats the synced docs (any change there fails CI's drift check).
 - **`vitest.config.mjs`:** the node environment, the setup file, `resolve.alias` for @ → `src` (Vitest doesn't read the `jsconfig.json` paths), and `mockReset`, `unstubEnvs` and `unstubGlobals` set to true.
 - **`src/test/setup.js`:** stubs `server-only`, and sets the `HEADLESS_CMS_*` and `BUTTONDOWN_API_KEY` vars to undefined in a `beforeEach`, so a real key or secret can never reach a test.
-- **`next.config.mjs`:** `images.remotePatterns` allows only this site's own folders (`docs/cms/client-website.md` → Images), with the media and static folders as `FILL:` markers in the template. `experimental.serverActions.bodySizeLimit` is `"4mb"`, so the contact form's 3 shrunk photos fit; a site without the photo picker removes it.
+- **`next.config.mjs`:** `images.remotePatterns` allows only this site's CMS folders (`docs/cms/client-website.md` → Images), the media folder still a `FILL:` marker until the CMS is wired in, and YouTube's video thumbnails. `experimental.serverActions.bodySizeLimit` is for the set-aside contact form, and goes with it.
 - **npm warning:** npm 11 may warn that `unrs-resolver` (from `eslint-config-next`) has an unapproved postinstall script. It's harmless: the platform binary installs as an optional dependency and lint runs fine.
 
 ## Standard on every site
 
-These are part of every 3D Web Dev client website. They are restyled per site but never removed without Rich saying so.
+Every 3D Web Dev client website has these, unless Rich says otherwise. This site has neither, by his decision (`docs/brief.md`, T1):
 
-- **The accessibility menu** (`_components/accessibility/`): Theme (light or dark), Remove Font Style (a plain system font), and Font Size (four steps), with Reset. The visitor's choice in the menu wins over their system preference, in the CSS and in every themed image. Every control is a real button, reachable and usable by keyboard. The pattern:
-  - **Every setting is a `data-` attribute on `<html>`** (`data-theme`, `data-plain-font`, `data-font-size`), set by `_lib/accessSettings.js` and handled in CSS. No inline styles.
-  - **Theme:** each colour that differs in the dark theme is written once, as `light-dark(<light>, <dark>)`. `globals.css` sets `color-scheme: light dark` on `:root`, and `light` or `dark` under `[data-theme]`. No `prefers-color-scheme` blocks in a module; themed images stay with `ResponsiveThemeImage`, since `light-dark()` takes only colours.
-  - **Font size:** only the page content (`main`) scales, through `--textScale` (1, 1.125, 1.25, 1.375). A px font size inside `main` is written `calc(<size> * var(--textScale))`; an em size scales with `main`'s own. The navbar and footer keep their sizes.
-  - **Plain font:** every rule that names a font uses `--displayFont` or `--bodyFont`; `[data-plain-font] main` sets both to Arial.
-  - **Remembered:** the settings are saved in `localStorage` (every use guarded, since a browser that blocks site data throws even on reading it). `public/applyAccessSettings.js`, a blocking `<script src>` in `<head>`, applies them before the first paint, so `<html>` has `suppressHydrationWarning`. `useAccessSettings` reads them with `useSyncExternalStore`, the defaults as the server snapshot. Reset clears them and follows the device again.
-  - **Motion:** the menu is always rendered and slides in from the right; closed, it is `visibility: hidden`, so its controls can't be reached. The phone menu slides down from under its bar. The global reduced-motion block in `globals.css` turns both slides off. `<AccessMenu />` comes right after `<Navbar />` in the layout, where its icon shows.
-- **The contact form** (`_components/forms/`): full name, email and message, checked in the browser and again on the server with the CMS's limits, sent through the CMS by `_lib/sendContactMessage.js` (`docs/cms/contact.md`), then a success modal. A hidden honeypot field (`contactCode`) is checked in the server action before the CMS is called. Its questions and whether it takes photos are settled with the client and recorded in `docs/site.md`; extra questions go to the CMS as `extras`. Only Rich decides a site has none; its files are then deleted, not kept unused.
+- **The accessibility menu:** set aside in `src/_unused/`. The theme follows the visitor's device: each colour that differs in the dark theme is written once, as `light-dark(<light>, <dark>)`, with no `prefers-color-scheme` blocks in a module, except the client logos' card, which needs padding as well as a color. Every rule that names a font uses `--displayFont` or `--bodyFont`. The global reduced-motion block in `globals.css` turns off every fade and slide.
+- **The contact form:** visitors book a call instead.
 
-## Scaffold elements
+## Design system
 
-Optional pieces the template ships so a site can start from them: `FadeInSection`, `ResponsiveImage` (each source's entry in `_data/photos.js` carries `sizes`, how wide it is shown, and `mobileQuery` matches the site's breakpoint), `ResponsiveThemeImage`, `usePhotoGallery`, the `featureOne` to `featureThree` placeholder pages, the RSS feed (`feed.xml/route.js`, `_lib/buildFeed.js` and `_lib/getPosts.js`) the contact form's photo picker (`forms/PhotoPicker.jsx`, `_lib/shrinkPhoto.js` and the body limit in `next.config.mjs`: at most 3 photos, added one at a time, each shrunk to a 1600 px jpg at 0.8, or 0.6 once when still over 1 MB) and the newsletter signup (`forms/NewsletterForm.jsx`, `_lib/subscribeToNewsletter.js`, `newsletter_form.module.css`, the `BUTTONDOWN_API_KEY` var). The feed's items link to a page per post (`docs/cms/posts.md` → A page per post), so a site that keeps the feed builds those pages; its post path is a `FILL:` in `feed.xml/route.js`. In a client website, each one is renamed and used, or deleted once it is clear the site doesn't need it: none is kept unused for later. In the template itself they are kept, and are not raised as dead code.
+Rich's layout decisions, made in the edit and kept in one place, so every section follows them. When a section is edited, build it from these pieces. When Rich makes a new layout decision, add it here and to the shared code, not to one section. If a section needs something these rules don't allow, ask him first.
+
+- **Where it lives:** the values are variables in `globals.css`, the shared classes are in `_styling/design_system.module.css`, and the components are in `_components/layout/`. `landing_page.module.css` holds only what a single section needs. No section sets its own width, gap or text size.
+- **Width:** every section is a `Section`: one content width (`--contentWidth`, 900px), one left edge, and one space above and below its content (`--sectionSpace`: 5rem, 3.5rem at 950px and below), well above the space inside it. The first starts 3rem below the navbar.
+- **Backgrounds separate the sections (D7):** each section is a band across the whole screen, white and a warm off-white in turn, with no borders between them. The navbar and footer are off-white too, so an even band never touches them: keep an odd number of sections, or check both ends. On `/blog` each article is such a band, with `--rowGap` above and below, and the space under the last one is always white.
+- **Line length:** running text (paragraphs, list items, captions) is never wider than `--textWidth`, about 80 characters (the brief's D6). The section keeps its width; only the text is narrower.
+- **Spacing:** items in a section or a `Stack` are flush left, `--stackGap` (1rem) apart. Headings have no margins of their own, so they sit close to what follows.
+- **The hero (Rich):** the logo is its picture, drawn by rain in about five seconds (`RainLogo.jsx`), only when a visitor first opens the page and not when they come back to it from another page (`PlayOnce.jsx`): the first drop spreads into a light blue line, four more splash onto it, each splash different, the bars grow out of the line, the last drop lands as the logo's, and "Let's Make It Rain" fades in, light, gray and as wide as the logo. Mark's photo is small, at the left of the paragraph in his words, across from the logo at the right of the copy,, so the hero keeps a face and the booking button stands alone. At 950px and below, the logo is on top and all the copy fades in once it is drawn, with its name, 2.5 seconds in: the rain plays faster there, so nobody waits long to read. On a phone the paragraph flows around the photo.
+- **Bullets on the landing page (Rich)** are the logo's raindrop (`rain_list`). The articles keep plain ones.
+- **An image beside its copy** is a `MediaRow`: the image 304px wide (the tall book cover 224px, and 160px on a phone), `--rowGap` (2rem) from the copy, centered on each other. Images switch sides down the page where two would otherwise stack on one side (`imageOnRight`): the book cover at the right, Mark's photo at the left, the speech bubbles at the right. At 950px and below, the image goes on top, except in Meet Mark, where the heading comes first (`headingFirst`).
+- **Two parts side by side** are a `SplitRow`, as in Proof: the more important one first, with 60% of the width, `--splitGap` (4rem) apart, lined up at the top. Copy outranks what supports it. At 950px and below, the first goes on top.
+- **On desktop, prefer a row to a plain stack** where a section has two parts that belong together: Rich wants the page to feel more dynamic there. It doesn't suit every section, so suggest it at each edit.
+- **Articles share one layout** (Rich): an optional subtitle in italics, then the text, with sections as `##` and parts of a section as `###`, never a bold line as a heading or two headings in a row. Bold is for emphasis and labels. The page adds the title, the date, the booking button, About Mark Phinick and the related articles, so none of them is in the text file.
+- **Fonts (Rich):** Bitter for `h1` to `h3`, bold (700), and for a subheader line that isn't a heading, medium (500), so it belongs with the heading above it. Libre Franklin is for everything else: regular (400), and semi-bold (600) for buttons, the menu, labels and the testimonials' strongest lines.
+- **Text sizes (Rich):** headline (`h1`) 44px, section heading (`h2`) 32px, subheader (`h3`, or the `subheader` class on a line that isn't a heading) 23px, copy 18px (`--copySize`). They are set in `globals.css` as multiples of the copy. The headline stands well above the subheader, and the copy is not far below it. On a phone (667px and below) the headline shrinks with the screen so the hero keeps its three lines, and the headings under it are smaller too.
+- **Light blue behind text:** a large icon in light blue sits behind the start or end of the words it goes with (the handshake, the quotation marks, the lightbulb, the speech bubbles), and the four questions are light blue bubbles. The handshake and the lightbulb share one position (`icon_behind` in `design_system.module.css`): at the right, behind the ends of the first lines, the top level with the heading. On a phone (667px and below) the handshake, the lightbulbs and the speech bubbles behind text are hidden on every page (Rich): there they distract from the words. The quotation marks and the four questions' bubbles stay. A section with no image gets one such icon, never one per item: Sales Insights has a lightbulb behind the end of its first article's title. The FAQ page has the speech bubbles with a question mark in the front one (`QuestionBubbles.jsx`), and `/blog` a lightbulb, both in the same position (Rich): the bubbles fade with the questions while one is open, and the topic buttons wrap before the lightbulb, or cover it on a narrow screen. No cards, except the one light gray card behind all the client logos in the dark theme (Rich), so their dark lettering shows. Every large icon and bubble in the sections is the same light blue (`--lightBlue`). The three small icons under What working together looks like are navy on the light theme, since the light blue blurs at that size, and the large icons' dark blue on the dark one (Rich). The positions depend on the font and text sizes, so check them again if those change.
+- **Pages don't fade in (Rich):** the text shows at once. Only the hero's copy waits, on narrow screens, for its animation.
+- **Two buttons:** `BookingButton`, "Schedule a Call" ("Schedule an Intro Conversation" in Let's talk, "Bring me the deal that's not moving" at the end of an article), the main one, and "Buy the Book" in the book section, an outline, so it comes second to it. Both are flush left with the copy, and on a phone (667px and below) as wide as the text. Every other action is a plain link.
+- **The FAQ's questions (Rich):** one open at a time, and while one is, the others fade far back (never blurred, so they can still be read) and return on hover. A thin line in the large icon's light blue under each question, so it disappears into the icon where they cross, and a blue arrow at the right that turns over when it opens. The question turns blue on hover, and the whole row is clickable.
+- **Navbar:** fixed and always in view, lifted off the page by a soft warm brown shadow (`--navShadow`) with no line under it (Rich), on one line, with "Schedule a Call" always showing: on desktop with the padding it has in the page and text the size of the links (Rich), in the phone bar the compact button. Links to a section scroll there smoothly, and on desktop only (Rich) a line slides under the link of the section in view (What working together looks like counts as How I Help; the hero and Proof mark none). A click on a link sends the line straight to its section, without stopping at those on the way. Below 1230px it becomes the phone bar.
+- **The play button (Rich):** the logo's raindrop with a navy play icon in it, at the top right of every video's picture, so it never covers a face in the middle. It grows with the video, from 40px to 60px wide, and turns darker when the picture is pointed at.
+- **Colors (Rich):** variables in `globals.css`, each with one job in both themes: `--heading` (navy: headings, subheaders, the small icons on the light theme, the site's name in the footer), `--action`, `--onAction` and `--actionHover` (the filled buttons and the chosen topic), `--link` (links, the footer's included, and Buy the Book's outline), `--lightBlue` (bubbles, large icons and the outlined buttons' hover), `--logoBars` (the logo's bars), `--raindrop` (the logo's drop, the hero's rain, the landing page's bullets, the videos' play button and the navbar's indicator line), `--quiet` (an article's date, which is also smaller than the copy and sits right above its title, so the title leads into the text (Rich)), `--bandBackground` (the warm off-white) and `--line`. Hover is always darker. No warm color on a button, and no gold icons: Rich turned both down.
+- **Links:** in the copy and the footer, blue with a thin underline set a little below the words, thicker on hover. An article's title in a list is navy with no underline, and on hover turns blue as an underline grows under it from left to right (Rich): the "Read more →" under it, on the landing page and `/blog`, shows it is a link.
+- **Buttons' look (Rich):** corners of 12px (`--buttonRadius`), to match the round shapes of the bubbles and icons, and lettering a little larger than the copy, except the compact ones and the navbar's. Their colors ease in and out on hover (0.3s). "Buy the Book" and the topic buttons on `/blog` share one style (`button_secondary`): a blue outline that fills with light blue on hover. The chosen topic is filled like the booking button.
+
+## Set aside: `src/_unused/`
+
+The template's accessibility menu, contact form, newsletter signup and scaffold elements (`featureOne` to `featureThree`, `FadeInSection`, `ResponsiveImage`, `ResponsiveThemeImage`, `usePhotoGallery`) are kept there, by Rich's decision, until feedback on the first version is in. They are deleted before launch. `src/_unused/README.md` says how to use one again and how to delete them all. Where this file still describes them (Unit Tests, for example), it means the copies there. The RSS feed (`feed.xml/route.js`, `_lib/buildFeed.js`, `_lib/getPosts.js`) is CMS code and stays in place.
 
 ## Anti-Patterns to Avoid
 
@@ -151,14 +197,11 @@ Optional pieces the template ships so a site can start from them: `FadeInSection
 **Never fetch CMS data from the browser:**
 No `useEffect` or client-side hook that calls the CMS. `cmsFetch()` imports `server-only`, and only Server Components call the `getX()` functions. A browser fetch would expose the key and render the content after the page loads, which hurts SEO.
 
-**Never send the contact form or the newsletter signup from the browser:**
-`ContactForm.jsx` calls the `sendContactMessage` server action; it never calls the CMS or holds its key. That one file sends the message, through the CMS's contact route. In the same way, `NewsletterForm.jsx` calls the `subscribeToNewsletter` server action, the only place the newsletter vendor is called.
-
 **A page must never quietly become dynamic:**
 Fast static pages and SEO are why this site exists. Don't use `cookies()`, `headers()`, `searchParams`, `cache: "no-store"` or `dynamic = "force-dynamic"` on any page. After any change to one that renders CMS content, confirm in the `next build` output that the page is still ○ or ●, not ƒ.
 
 **Never make a page a Client Component:**
-Pages and layouts stay Server Components, so they can export `metadata` and call `getX()`. `"use client"` goes only on a small interactive island (the accessibility menu, the contact form, the mobile menu).
+Pages and layouts stay Server Components, so they can export `metadata` and call `getX()`. `"use client"` goes only on a small interactive island (the mobile menu, a video).
 
 **Never render CMS text as HTML:**
 A post paragraph's text is rendered through FormattedText (`docs/cms/posts.md`, Paragraph formatting), which builds `<b>`, `<i>` and `<a>` elements from its markup. All other CMS text is a plain React text node. Never use `dangerouslySetInnerHTML`.
@@ -167,7 +210,7 @@ A post paragraph's text is rendered through FormattedText (`docs/cms/posts.md`, 
 Optional CMS fields may be `null`. Skip them; never render "`null`" or an empty heading.
 
 **Never hardcode CMS content:**
-Content the CMS manages comes only from the CMS. No sample posts, fallback copy or placeholder content for it in the repo. With nothing to show, render nothing or the site's chosen empty message.
+This applies only to content that has been moved to the CMS (`docs/brief.md`, The client portal): until then this site's content is in its code. Content the CMS manages comes only from the CMS. No sample posts, fallback copy or placeholder content for it in the repo. With nothing to show, render nothing or the site's chosen empty message.
 
 **Never add a redirect in front of the stored URL:**
 The CMS calls the exact URL it has stored. A www ↔ bare-domain redirect drops the Authorization header and breaks revalidation. Domain redirects are set up in Vercel only after checking that the stored URL is the one the site is served on.
@@ -214,7 +257,7 @@ Keep all code readable and explicit. Comments explain the logic in more abstract
 - Anything that writes to the CMS: no admin pages or editing of CMS content. The site owner uses the CMS dashboard. The contact form is the one form that sends to the CMS: its message, which the CMS saves and emails to the site owners (`docs/cms/contact.md`).
 - Any CMS endpoint not specced in `docs/cms/`.
 - Login, user accounts, a database, or storing any visitor data.
-- A page per post. The CMS sends `postId` (or `galleryId` for a gallery) in the revalidate body for when this is wanted later; it isn't built until Rich asks.
+- A page per CMS post, until the last step. The 25 old articles do get a page each, in the site's code (`docs/brief.md`, Articles).
 
 ## Code Style
 
@@ -235,13 +278,13 @@ A review is read-only. It produces findings; it never edits code. Fixes are thei
 ### Checklist
 
 1. **Style is consistent** with Code Style above. If two files do the same thing two ways and neither is documented, raise it as a decision.
-2. **No dead code:** unused imports, components, hooks, files, env vars, commented-out code. In the template, the Scaffold elements are exempt.
+2. **No dead code:** unused imports, components, hooks, files, env vars, commented-out code. In the template, the Scaffold elements are exempt; here, `src/_unused/` is exempt until it is deleted before launch.
 3. **Explicit, then DRY:** extract on the third copy, or the second when the copies could drift.
 4. **Comments are necessary and true**, and every file keeps an accurate header comment.
 5. **Docs match code:** the architecture tree, `docs/site.md`, Progress, `README.md` and `.env.example` describe what is in the repo.
 6. **The integration still matches `docs/cms/`:** run the "Done when" list of `client-website.md` and of each ability doc this site uses against the code.
 7. **The Anti-Patterns still hold:** `cmsFetch` only, secrets server-only, no browser fetch or browser email, static pages, no HTML injection, no empty fields, no hardcoded content, no aesthetic styling.
-8. **Every state renders:** for CMS content, nothing returned, optional fields empty, and each content case its ability doc lists; for the contact form, a field missing, a bad email, a send failure and a success; for the accessibility menu, every setting by mouse and by keyboard, on a light and a dark system.
+8. **Every state renders:** for CMS content, nothing returned, optional fields empty, and each content case its ability doc lists; for the contact form, a field missing, a bad email, a send failure and a success; the landing page on a light and a dark system.
 9. **Tooling is clean:** `npm test`, `npm run lint`, `npm run format` (no diff) and `npm run build` pass, with every page static, and the PR's CI (cms and check, which runs lint, the Prettier check, the tests and the build) is green.
 
 ### Output
@@ -265,6 +308,9 @@ The boundaries, where a mistake breaks the site silently or leaks a secret:
 - **The photo picker:** turns off at 3 photos, and the added photos are sent with the form.
 - **The contact form's success modal** renders after a successful send.
 - **`buildFeed()`:** a valid feed for zero, one and several posts (order kept); the guid is the post's id, not a permalink; characters in a header are escaped; a null header or subHeader is left out; a post without a postDate is dated by its createdAt.
+- **The article data (`articles.js`):** 25 articles, newest first, each with a text file and a topic, and the three featured ones exist.
+- **`relatedArticles()`:** two others on the same topic for every article, leaving out one the text already links to.
+- **`faqStructuredData()`:** every question in order, with no Markdown left in the answers.
 - **`subscribeToNewsletter()`:** a filled honeypot reports success without calling fetch; a bad email is refused without calling fetch; sends one request to the vendor with the email and the visitor's IP; reports a failure when the vendor answers with an error, without logging.
 - **A bug that was fixed:** write the failing test first, then fix the code, so it can't come back.
 
@@ -290,8 +336,6 @@ Don't write a test for: static markup, styling, metadata, a constant, or Next.js
 
 Rendering and the live loop are tested by hand, as the Testing sections of `docs/cms/client-website.md` and each ability doc describe: local rendering against the CMS backend on port 4000, a static `next build`, and a wrong-secret `401` on the deployed route. The CMS operator then runs the webhook and live-update tests from the backend repo. Before the CMS is wired up, the site still builds and renders with no CMS content, since `cmsFetch()` returns empty while `HEADLESS_CMS_API_URL` is unset.
 
-The contact form and the accessibility menu are checked in the browser on every change to them: a real message arrives, and every menu setting works by keyboard on a light and a dark system.
-
 Content created in the CMS for testing belongs to the CMS database. List everything a test created so Rich can have the backend session delete it.
 
 ## Workflow Checklist
@@ -304,7 +348,7 @@ Content created in the CMS for testing belongs to the CMS database. List everyth
   - Self-review the diff against Code Review → Checklist
   - `npm test` green; new or changed boundary code has tests per Unit Tests
   - `npm run lint`, `npm run format` and `npm run build` are clean, and every page builds as static
-  - Every CMS call goes through `cmsFetch()`, every contact message through `sendContactMessage()`, and every newsletter signup through `subscribeToNewsletter()`
+  - Every CMS call goes through `cmsFetch()`
   - No secret is `NEXT_PUBLIC_`, committed, logged or read in a Client Component
   - No aesthetic styling added
   - Verified in the browser (`npm run dev`, then `next start` after a build)
@@ -312,19 +356,11 @@ Content created in the CMS for testing belongs to the CMS database. List everyth
 - Only commit once the code is reviewed and approved and every check is green
 - Commit, push and open a PR; the PR's CI (cms and check) must be green, then Rich merges it on GitHub
 
-When Rich says to commit, first update Progress below to describe the state after the PR merges, on the same branch. After a merge Rich runs `/clear`, so the next task starts from this file and `docs/` alone. Anything worth keeping must be written here first.
+When Rich says to commit, first update `docs/private/progress.md` to describe the state after the PR merges, on the same branch. After a merge Rich runs `/clear`, so the next task starts from this file and `docs/` alone. Anything worth keeping must be written here first.
 
 ## Progress
 
-<!-- FILL: in a client website, replace this with the site's own progress. -->
-
-Template: these docs were written from the CMS backend (`rmarafioti/3d_wd_backend#125`), and the code matches them since `rmarafioti/frontend_scaffold#21` (which also closed #19, the navbar highlight): the bug fixes, PascalCase names, Server Component pages, the `cmsFetch` and revalidate placeholders with tests, the server-side contact form (`sendContactMessage`), the theme fix (a menu choice beats the system; Reset follows the system), the tooling and CI. Next 16.4.6, React 19.3.1.
-
-- Template images: the hero is in the `frontend_scaffold` Cloudinary folder (the default static folder in `next.config.mjs`); the logo and the success-modal photo are grey placeholders in `public/placeholders/`.
-- Accessibility menu pattern and menu motion (issues #31 and #38, from the Good Boys pilot): settings as `data-` attributes on `<html>`, `light-dark()` themes, `--textScale` on `main` (16, 18, 20 and 22px), `--displayFont`/`--bodyFont`, settings remembered with `public/applyAccessSettings.js`, the menu sliding in from the right and the phone menu sliding down, reduced motion turning both off. `AppWrapper` is gone. The toggle's mobile size (60 × 30) now applies. `ResponsiveImage` takes `mobileQuery`, and each source's `sizes` (with width and height on the mobile `<source>`), so phones fetch a file their width and don't jump; `ResponsiveThemeImage` takes `sizes`. The footer's year is `CurrentYear`. Icon buttons are sized as 1em squares with the padding inside, since the global `button` rule would otherwise resize them.
-- RSS feed and newsletter signup (issue #25), scaffold elements: `/feed.xml` (static, teaser items, guid = the post's id, refreshed by the `cms` tag) and `NewsletterForm` in the Footer, adding subscribers through Buttondown's API (pinned `X-API-Version: 2026-11-10`, double opt-in, a honeypot). The form reuses the contact form's styles, with the field and button on one row. Buttondown is the vendor for Rich's own blog; new-post emails are written by hand in Buttondown until its RSS-to-email add-on is taken. Not yet tested with a real Buttondown key.
-- Contact form through the CMS (issue #28, backend `rmarafioti/3d_wd_backend#126`): `sendContactMessage` posts to `POST /api/public/contact` with the existing `HEADLESS_CMS_*` URL and key; EmailJS and its four vars are gone. A `contactCode` honeypot is checked on the server first; a 400's field messages show next to their fields (`name` → `full_name`, `images.N.content` → photos), and 413, 429, other failures and an unset URL show the general error. The photo picker (scaffold element) adds one photo at a time and turns off at 3, shrinking each to a 1600 px jpg in the browser; `bodySizeLimit` is 4 MB. Tested end to end against the local CMS with the backend session: rows with 0, 1 and 3 photos saved, the honeypot, a bad image, a bad email and a wrong key saved nothing, and a real email with 3 photos arrived. `docs/cms/contact.md` reaches this repo by sync only after the backend is released to production; until then the code's comments point to a file not yet here (it is on client-kit's `feat/contact-ability`).
-- `next dev` 16.4.6 writes `AGENTS.md`, which is committed.
+In `docs/private/progress.md`, imported at the top of this file and never committed: what is done, what is next and what waits on the client.
 
 ## Plan Authoring
 

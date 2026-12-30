@@ -1,0 +1,97 @@
+/* The FAQ page's questions and answers. */
+.list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+/* A thin line under each question leads the eye across to its arrow. It is the bubbles' light blue, so it
+   disappears into them where they cross. */
+.faq {
+  border-bottom: 1px solid var(--lightBlue);
+  transition: opacity 0.3s ease;
+}
+
+/* While one is open, the others fade, so the visitor reads one answer. A faded one comes back when it
+   is pointed at or reached by keyboard. */
+.list:has(> .faq[open]) > .faq:not([open], :hover, :focus-within) {
+  opacity: 0.2;
+}
+
+/* The large speech bubbles behind the first questions (page.js) fade with them. They are as wide as the
+   ones in Let's talk. */
+.bubbles {
+  width: 15em;
+  transition: opacity 0.3s ease;
+}
+
+.bubbles:has(~ .list > .faq[open]) {
+  opacity: 0.2;
+}
+
+/* The whole row can be clicked: the question at the left, its arrow at the right. */
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Safari's own arrow. */
+.question::-webkit-details-marker {
+  display: none;
+}
+
+.question > h2 {
+  transition: color 0.3s ease;
+}
+
+.question:hover > h2 {
+  color: var(--link);
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--link);
+  transition: transform 0.3s ease;
+}
+
+.faq[open] .arrow {
+  transform: rotate(180deg);
+}
+
+/* The answer slides open and closed as the phone menu does (navbar.module.css): a one-row grid
+   growing from no height to the answer's, with the answer clipped as it grows. Closed, the browser
+   hides it once the slide ends. An older browser, without ::details-content, opens it at once. */
+.faq::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+
+.faq[open]::details-content {
+  grid-template-rows: 1fr;
+}
+
+.answer {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Inside the clipped answer, so this space slides too. */
+.answer > div {
+  padding-bottom: 1.5rem;
+}
+
+/* The rule for reduced motion in globals.css doesn't reach ::details-content. */
+@media (prefers-reduced-motion: reduce) {
+  .faq::details-content {
+    transition: none;
+  }
+}

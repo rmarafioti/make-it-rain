@@ -1,11 +1,20 @@
-/* The navbar: desktop links, the logo, and the mobile bar and menu (Navbar.jsx). */
-.nav_icon {
-  margin-left: 4rem;
-  height: 80px;
-  width: auto;
+/* The navbar: the logo, desktop links, and the mobile bar and menu (Navbar.jsx). */
+/* Smaller in the phone bar, below. */
+.logo {
+  display: block;
+  height: 48px;
+}
+
+.logo_bars {
+  fill: var(--logoBars);
+}
+
+.logo_drop {
+  fill: var(--raindrop);
 }
 
 .link_container {
+  position: relative;
   width: 100%;
   display: flex;
   justify-content: space-evenly;
@@ -13,46 +22,72 @@
 }
 
 .nav_link {
-  width: 120px;
   text-align: center;
   font-weight: 600;
-  font-size: 28px;
+  font-size: 16px;
   padding: 0.5rem;
+  white-space: nowrap;
   text-decoration: none;
 }
 
-.nav_link:hover {
-  color: var(--foreground);
-  background: light-dark(rgb(236, 234, 234), var(--dm_background));
-  border-bottom: none;
+/* The padding of the booking buttons in the page, with text the size of the navbar's links. */
+.link_container .desktop_call {
+  font-size: 1em;
+  white-space: nowrap;
 }
 
-/* The active link keeps its light gray highlight in both themes, so its text stays dark. */
-.active_link {
-  color: light-dark(var(--foreground), var(--background));
-  background: lightgray;
+/* The line under the section or page the visitor is on. NavIndicator.jsx sets its width, position and
+   opacity. globals.css turns the slide off for reduced motion. */
+.indicator {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  height: 3px;
+  background: var(--raindrop);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.3s ease,
+    width 0.3s ease,
+    opacity 0.3s ease;
 }
 
-/* The phone bar, and the menu inside it, are hidden on desktop. */
+/* The phone bar, and the menu inside it, are hidden on desktop. They take over at
+   1230px, before the desktop links stop fitting on one line (globals.css uses the same width). */
 .mobile_nav {
   display: none;
 }
 
-@media (max-width: 667px) {
-  .nav_menu,
-  .nav_icon {
+@media (max-width: 1230px) {
+  .link_container {
     display: none;
   }
 
   .mobile_nav {
     position: fixed;
-    background-color: light-dark(var(--background), var(--dm_background));
+    top: 0;
+    left: 0;
+    background-color: var(--bandBackground);
+    box-shadow: var(--navShadow);
     display: flex;
     width: 100%;
     align-items: center;
     justify-content: space-between;
-    padding: 2rem 1rem 2rem 1rem;
+    gap: 0.75rem;
+    padding: 1rem;
     z-index: 1000;
+  }
+
+  .mobile_nav .logo {
+    height: 38px;
+  }
+
+  /* Beside the menu button, so booking a call never needs the menu opened. Larger than on desktop,
+     to be easy to tap. */
+  .mobile_nav .mobile_call {
+    --buttonPadding: 0.65rem 1.25rem;
+    margin-left: auto;
+    font-size: 1.1rem;
   }
 
   /* The mobile menu's panel, right under the bar. It slides down to open: a one-row grid growing
@@ -67,8 +102,11 @@
     display: grid;
     grid-template-rows: 0fr;
     visibility: hidden;
-    background-color: var(--background);
-    border-top: 1px solid lightgray;
+    background-color: var(--bandBackground);
+    border-top: 1px solid var(--line);
+    box-shadow: var(--navShadow);
+    /* The shadow shows only below the menu, never over the bar above it. */
+    clip-path: inset(0 0 -40px 0);
     transition:
       grid-template-rows 0.3s ease,
       visibility 0s linear 0.3s;
@@ -84,7 +122,9 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    overflow: hidden;
+    /* Longer than a small phone's screen, so it scrolls inside what the bar leaves free. */
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
     list-style: none;
     text-align: center;
   }

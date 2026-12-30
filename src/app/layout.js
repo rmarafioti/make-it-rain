@@ -1,20 +1,25 @@
-// The root layout around every page: the navbar, the accessibility menu (its saved settings
-// applied before the first paint), the footer, the site's font, and the site-wide metadata
-// (including the link to the RSS feed). The favicon is src/app/favicon.ico.
-import { Outfit } from "next/font/google";
+// The root layout around every page: the navbar, the footer, the site's fonts, and the site-wide
+// metadata.
+// The RSS feed isn't linked while the CMS isn't wired in (docs/site.md, Quirks). The tab icons are icon.svg and favicon.ico.
+import { Bitter, Libre_Franklin } from "next/font/google";
 
-import AccessMenu from "@/app/_components/accessibility/AccessMenu";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/app/_data/site";
 import Navbar from "@/app/_layout/Navbar";
 import Footer from "@/app/_layout/Footer";
 
 import "./globals.css";
 
-// The site's font, as the --font-outfit variable on <html>, which globals.css's --displayFont and
-// --bodyFont use.
-const outfit = Outfit({
-  variable: "--font-outfit",
-  weight: ["300", "600"],
+// The site's fonts, as variables on <html>: Bitter for headings and subheaders (globals.css's
+// --displayFont) and Libre Franklin for everything else (--bodyFont).
+const bitter = Bitter({
+  variable: "--font-bitter",
+  weight: ["500", "700"],
+  subsets: ["latin"],
+});
+
+const libreFranklin = Libre_Franklin({
+  variable: "--font-libre-franklin",
+  style: ["normal", "italic"],
   subsets: ["latin"],
 });
 
@@ -22,31 +27,25 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
-  // <link rel="alternate" type="application/rss+xml">, so readers and newsletter vendors find
-  // the feed.
-  alternates: {
-    types: {
-      "application/rss+xml": [{ url: "/feed.xml", title: SITE_NAME }],
-    },
-  },
+  // Shared links: each page's own title and description, with src/app/opengraph-image.jpg.
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
   return (
-    // applyAccessSettings.js sets the saved settings' data- attributes on <html> before React
-    // hydrates, so <html>'s attributes are expected to differ from the server's.
-    <html lang="en" className={outfit.variable} suppressHydrationWarning>
-      <head>
-        {/* Blocking on purpose: it must run before the first paint, or a saved theme or text
-            size would flash the default first. A few hundred bytes, cached by the browser. */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/applyAccessSettings.js" />
-      </head>
+    // data-scroll-behavior tells Next.js to keep the smooth scrolling (globals.css) to links within a
+    // page: a new page opens at its top at once.
+    <html
+      lang="en"
+      className={`${bitter.variable} ${libreFranklin.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body>
+        <a href="#page" className="skip_link">
+          Skip to Content
+        </a>
         <Navbar />
-        {/* Right after the navbar, where its icon shows, so keyboard and screen reader users reach
-            it near the start of the page, not after the footer. */}
-        <AccessMenu />
         {children}
         <Footer />
       </body>

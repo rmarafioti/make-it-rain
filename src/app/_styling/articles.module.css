@@ -1,0 +1,73 @@
+/* The Sales Insights page and the article pages. Everything shared is in design_system.module.css. */
+
+/* The topic buttons, as wide as their words, on as many lines as they need. The lines end before
+   the lightbulb, where there is room. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 40rem;
+}
+
+/* The buttons look like "Buy the Book" (button_secondary); only their width is their own, and a
+   solid background, so the lightbulb behind them on a tablet doesn't make one look hovered over. */
+button.filter {
+  width: auto;
+  background: var(--background);
+  cursor: pointer;
+}
+
+/* The chosen topic is filled like the booking button, hovered over or not, so it never looks like one
+   that is only hovered over. */
+.filter[aria-pressed="true"],
+.filter[aria-pressed="true"]:hover {
+  border-color: var(--action);
+  color: var(--onAction);
+  background: var(--action);
+}
+
+/* An article's date: smaller and quieter than the text, right above the title it goes with. */
+.date {
+  margin-bottom: -0.6rem;
+  font-size: 0.85em;
+  color: var(--quiet);
+}
+
+/* The first article's own space follows the heading and buttons, on the same white. */
+section.list_head {
+  padding-bottom: 0;
+}
+
+/* The space below the last article is always white, so an off-white one never touches the footer,
+   however many articles a topic has. */
+.list {
+  width: 100%;
+  padding-bottom: calc(var(--sectionSpace) - var(--rowGap));
+}
+
+/* An article in the list: a band across the whole screen, every second one warm off-white. Its content
+   has the sections' width and left edge, with less space above and below, since there are 25. */
+.row {
+  display: flex;
+  justify-content: center;
+  padding: var(--rowGap) 1rem;
+}
+
+.row:nth-of-type(even) {
+  background: var(--bandBackground);
+}
+
+.row > * {
+  max-width: var(--contentWidth);
+}
+
+/* The headings at the end of an article, spaced like the ones in its text. */
+.ending h2 {
+  margin-top: var(--stackGap);
+}
+
+/* The end of an article: the booking button, who Mark is and the related articles. */
+.ending {
+  width: 100%;
+  margin-top: var(--rowGap);
+}

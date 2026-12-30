@@ -1,0 +1,72 @@
+/* The footer (Footer.jsx): the page's content width and left edge. */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: var(--contentWidth);
+  max-width: 100%;
+}
+
+.top {
+  display: flex;
+  gap: var(--splitGap);
+}
+
+.about,
+.links {
+  flex: 1 1 0;
+}
+
+.about,
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* The site's name. */
+.about strong {
+  color: var(--heading);
+}
+
+/* Only as wide as the icon, so the space beside it isn't a link. */
+.linkedin {
+  display: flex;
+  align-self: flex-start;
+  font-size: 2rem;
+}
+
+.links {
+  display: flex;
+  gap: var(--rowGap);
+}
+
+.column {
+  flex: 1 1 0;
+  list-style: none;
+}
+
+/* The copyright line and the credit: smaller than the rest of the footer. */
+.credit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 667px) {
+  .top {
+    flex-direction: column;
+    gap: var(--rowGap);
+  }
+
+  .about,
+  .links {
+    flex: none;
+  }
+
+  /* The footer's text is already smaller here (globals.css). */
+  .credit {
+    font-size: 0.75rem;
+  }
+}
