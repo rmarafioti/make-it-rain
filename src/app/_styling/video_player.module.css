@@ -11,8 +11,6 @@
 }
 
 .thumbnail {
-  /* YouTube's hqdefault file is 4:3 with black bars above and below the 16:9 picture: this crops
-     them. */
   object-fit: cover;
 }
 

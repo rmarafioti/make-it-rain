@@ -114,7 +114,9 @@ export default function Navbar() {
             {link.label}
           </NavLink>
         ))}
-        <BookingButton className={pc.desktop_call} />
+        <BookingButton className={pc.desktop_call}>
+          Schedule a Call
+        </BookingButton>
         <NavIndicator current={NAV_LINKS.find(getCurrent)?.href} />
       </div>
 
@@ -128,11 +130,9 @@ export default function Navbar() {
         >
           <Logo />
         </Link>
-        <BookingButton
-          isCompact
-          className={pc.mobile_call}
-          onClick={closeMenu}
-        />
+        <BookingButton isCompact className={pc.mobile_call} onClick={closeMenu}>
+          Schedule a Call
+        </BookingButton>
         {/* hamburger menu */}
         <button
           ref={menuButtonRef}

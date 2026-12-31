@@ -70,6 +70,6 @@ export const FAQS = [
   {
     question: "How do we get started?",
     answer:
-      "[Schedule an introductory conversation](https://calendly.com/mphinick/30min) to discuss what you’re working on, what’s getting in the way and whether it makes sense to work together.",
+      "[Schedule a 30-minute introductory conversation](https://calendly.com/mphinick/30min) to discuss what you’re working on, what’s getting in the way and whether it makes sense to work together.",
   },
 ];

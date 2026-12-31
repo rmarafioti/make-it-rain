@@ -1,6 +1,6 @@
 // Next.js config. next/image may load remote images only from this website's own CMS
 // folders on Cloudinary (docs/cms/client-website.md → Images), never from all of
-// res.cloudinary.com, and YouTube's video thumbnails. The site's own images live in public/.
+// res.cloudinary.com. The site's own images live in public/.
 // The old site's addresses that changed redirect to their page here.
 // Server actions accept a larger body for the contact form's photos: the form is set aside in
 // src/_unused/, and this goes when it is deleted.
@@ -51,12 +51,6 @@ const nextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
         pathname: `/dzpne110u/image/upload/*/3dwd-dev/${MEDIA_FOLDER}/**`,
-      },
-      // The videos' thumbnails (VideoPlayer.jsx).
-      {
-        protocol: "https",
-        hostname: "i.ytimg.com",
-        pathname: "/vi/*/*.jpg",
       },
     ],
   },

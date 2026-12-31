@@ -24,7 +24,7 @@
   --onAction: light-dark(#ffffff, #0a1c3d);
   --actionHover: light-dark(#0d3473, #5a90e6);
   --link: light-dark(#134797, #82b1ff);
-  /* The bubbles and the large icons behind text. */
+  /* The bubbles, the large icons behind text, and the lines in the phone menu and on the FAQ page. */
   --lightBlue: light-dark(#b5dcf7, #1d4a75);
   /* The logo, in blues close to the original's (icon.svg has the same ones). The raindrop's is also the
      navbar's indicator line. */
@@ -37,7 +37,7 @@
     0 1px 3px light-dark(rgb(92 72 40 / 0.12), rgb(0 0 0 / 0.5)),
     0 4px 12px light-dark(rgb(92 72 40 / 0.09), rgb(0 0 0 / 0.45)),
     0 10px 30px light-dark(rgb(92 72 40 / 0.08), rgb(0 0 0 / 0.4));
-  /* Thin lines: in the phone menu and in tables. */
+  /* Thin lines in tables. */
   --line: light-dark(#d9d4ca, #3a3f4a);
 
   /* The site's fonts, set on <html> by layout.js: Bitter for headings and subheaders, Libre
@@ -48,6 +48,8 @@
   /* The design system (CLAUDE.md, Design system). Layout: one content width, the space above
      and below a section's content, between stacked items, and between an image and its copy. */
   --contentWidth: 900px;
+  /* The fixed navbar's height. The phone bar's is below. */
+  --navHeight: 100px;
   /* The longest line of running text: about 80 characters at any text size. */
   --textWidth: 37em;
   --sectionSpace: 5rem;
@@ -59,8 +61,8 @@
   /* Every button's corners, close to the roundness of the bubbles and icons. */
   --buttonRadius: 12px;
 
-  /* Text sizes, largest to smallest: 44px, 32px, 23px and 18px. The headline is the largest that
-     keeps the hero's three lines whole beside the photo. */
+  /* Text sizes, largest to smallest: 44px, 32px, 23px and 18px. The hero makes all of
+     them larger on a large screen (landing_page.module.css). */
   --headlineSize: 2.45em;
   --headingSize: 1.78em;
   --subheaderSize: 1.28em;
@@ -76,7 +78,7 @@
    stops below the fixed navbar, not behind it. */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: var(--navHeight);
 }
 
 /* A link to a part of a section leaves some space above it. */
@@ -84,9 +86,9 @@ main :not(section)[id] {
   scroll-margin-top: 2rem;
 }
 
-/* The fixed navbar's height. */
+/* Room for the fixed navbar. */
 body {
-  padding-top: 100px;
+  padding-top: var(--navHeight);
 }
 
 html,
@@ -276,11 +278,8 @@ button {
     box-shadow: none;
   }
   /* The phone bar's height. */
-  body {
-    padding-top: 78px;
-  }
-  html {
-    scroll-padding-top: 78px;
+  :root {
+    --navHeight: 78px;
   }
 }
 

@@ -1,4 +1,4 @@
-// Design system: an image beside its copy, as in the hero. The copy is a stack, centered on the
+// Design system: an image beside its copy, as in Meet Mark. The copy is a stack, centered on the
 // image's height. Below 950px there is no room for both, so the image goes on top.
 // `imageOnRight` puts it at the right instead of the left. `headingFirst` puts the copy's first
 // line, its heading, above the image there. `imageClassName` is for
@@ -9,8 +9,7 @@ import Stack from "./Stack";
 
 import styles from "@/app/_styling/design_system.module.css";
 
-// How wide the image is shown, unless `imageWidth` says otherwise: the widest that leaves the hero's
-// headline whole beside it.
+// How wide the image is shown, unless `imageWidth` says otherwise.
 const IMAGE_WIDTH = 304;
 
 export default function MediaRow({

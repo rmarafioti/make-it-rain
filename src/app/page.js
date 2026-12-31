@@ -2,6 +2,8 @@
 import Book from "@/app/_components/landing/Book";
 import Hero from "@/app/_components/landing/Hero";
 import HowIHelp from "@/app/_components/landing/HowIHelp";
+import Introduction from "@/app/_components/landing/Introduction";
+import LetsTalk from "@/app/_components/landing/LetsTalk";
 import MeetMark from "@/app/_components/landing/MeetMark";
 import Proof from "@/app/_components/landing/Proof";
 import SalesInsights from "@/app/_components/landing/SalesInsights";
@@ -25,6 +27,7 @@ export default function Home() {
   return (
     <main id="page">
       <Hero />
+      <Introduction />
       <Proof />
       <HowIHelp />
       <Testimonials />
@@ -32,6 +35,7 @@ export default function Home() {
       <SalesInsights />
       <Book />
       <MeetMark />
+      <LetsTalk />
       <StructuredData data={HOME_STRUCTURED_DATA} />
     </main>
   );
