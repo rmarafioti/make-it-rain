@@ -1,4 +1,4 @@
-// Landing page, section 7: Mark's book: its cover beside its title, what it covers and where to buy
+// Landing page, section 9: Mark's book: its cover beside its title, what it covers and where to buy
 // it.
 import ExternalLink from "@/app/_components/ExternalLink";
 import MediaRow from "@/app/_components/layout/MediaRow";

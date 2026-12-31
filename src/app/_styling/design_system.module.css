@@ -19,13 +19,18 @@
   padding: var(--sectionSpace) 1rem;
 }
 
-.section:nth-of-type(even) {
+section.section:nth-of-type(even) {
   background: var(--bandBackground);
 }
 
 /* The hero, right under the navbar. */
-.section:first-of-type {
+section.section:first-of-type {
   padding-top: 3rem;
+}
+
+/* On the background of the section above, whose own space is enough between them. */
+.continued {
+  padding-top: 0;
 }
 
 /* The content width, or the full width on a narrower screen. */
@@ -126,8 +131,8 @@ p.subheader {
   height: auto;
 }
 
-/* A large light blue icon at the right, behind the ends of the first lines: the handshake, the lightbulb
-   and the speech bubbles on the landing page, the lightbulb on /blog and the question mark on the FAQ
+/* A large light blue icon at the right, behind the ends of the first lines: the lightbulb and
+   the speech bubbles on the landing page, the lightbulb on /blog and the question mark on the FAQ
    page. Its top is level with the top of the heading's letters. Phones don't show it. */
 .icon_behind {
   position: relative;

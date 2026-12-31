@@ -1,4 +1,4 @@
-// Landing page, section 6: three article previews, without images, and a link to all articles. One
+// Landing page, section 8: three article previews, without images, and a link to all articles. One
 // large lightbulb behind the first article's title is the section's only picture.
 import Link from "next/link";
 import { FaLightbulb } from "react-icons/fa6";

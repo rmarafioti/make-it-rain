@@ -8,14 +8,14 @@ Everything particular to this website. The shared CMS docs in `docs/cms/` are sy
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Website name        | Let's Make It Rain                                                                                                                                                                                                                                              |
 | Production URL      | `https://www.letsmakeitrain.net`: the exact URL stored in the CMS, no redirect                                                                                                                                                                                  |
-| Vercel project      | <!-- FILL: the project name -->, in 3DWD's Vercel Pro team                                                                                                                                                                                                      |
+| Vercel project      | `make-it-rain`, in 3DWD's Vercel Pro team                                                                                                                                                                                                                       |
 | CMS media folder    | <!-- FILL: `media_folder` -->: this site's upload folder in 3DWD's Cloudinary account, given by the CMS                                                                                                                                                         |
 | Static image folder | `public/images/`, listed in `_data/photos.js`                                                                                                                                                                                                                   |
 | Pages               | `/`: the landing page, one component per section. `/blog`: every article, with topic buttons. `/blog/<slug>`: the 25 articles, from `_data/articles.js` and `_data/articles/<slug>.md`. `/enterprise-deal-coaching-faq`: the 14 questions, from `_data/faqs.js` |
 | Newsletter          | None. The RSS feed (`/feed.xml`) is kept with the CMS code, with the post path `/blog`                                                                                                                                                                          |
 | Contact form        | None: visitors book a call at `https://calendly.com/mphinick/30min`                                                                                                                                                                                             |
 
-`next/image` loads only from `3dwd/<media_folder>/` (production uploads), `3dwd-dev/<media_folder>/` (local uploads) and YouTube's thumbnails (`i.ytimg.com`), set in `next.config.mjs`.
+`next/image` loads only from `3dwd/<media_folder>/` (production uploads) and `3dwd-dev/<media_folder>/` (local uploads), set in `next.config.mjs`.
 
 ## Abilities this site uses
 

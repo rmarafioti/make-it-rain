@@ -3,25 +3,23 @@
    is invisible unless its animation shows it, so with animations off (globals.css, reduced motion)
    only the logo and the name are there.
 
-   Each animation starts at its own time less --skip, and all of it runs at --pace: narrow screens, where
-   the copy waits for it, play it faster. */
-
-/* As wide as a MediaRow's image. */
+   Each of the logo's animations starts at its own time plus --wait, and all of it runs at --pace. On narrow
+   screens the logo is above the copy, which waits for it, so the rain starts sooner and plays faster. */
 .box,
 .box + * {
-  --skip: 0s;
+  --wait: 0s;
   --pace: 1;
 }
 
 .box {
   display: flex;
-  flex: 0 0 304px;
+  flex: 0 0 16.9em;
   justify-content: center;
 }
 
 /* The drops start above the drawing. */
 .picture {
-  width: 230px;
+  width: 12.8em;
   height: auto;
   overflow: visible;
 }
@@ -45,13 +43,13 @@
 .rain {
   opacity: 0;
   animation: fall calc(0.75s * var(--pace)) ease-in
-    calc((var(--start) - var(--skip)) * var(--pace)) backwards;
+    calc((var(--start) + var(--wait)) * var(--pace)) backwards;
 }
 
 .streak {
   opacity: 0;
   animation: splash calc(0.5s * var(--pace))
-    calc((var(--start) - var(--skip)) * var(--pace));
+    calc((var(--start) + var(--wait)) * var(--pace));
 }
 
 /* The line the bars grow from: it spreads from under the first drop, in the middle, then fades as the
@@ -62,16 +60,16 @@
   transform-origin: center;
   animation:
     spread calc(0.5s * var(--pace)) ease-out
-      calc((1.22s - var(--skip)) * var(--pace)) backwards,
+      calc((1.22s + var(--wait)) * var(--pace)) backwards,
     soak calc(0.7s * var(--pace)) ease-in
-      calc((2.95s - var(--skip)) * var(--pace)) backwards;
+      calc((2.95s + var(--wait)) * var(--pace)) backwards;
 }
 
 .bar {
   --start: 2.6s;
   fill: var(--logoBars);
   animation: grow calc(1.2s * var(--pace)) cubic-bezier(0.2, 0.8, 0.3, 1)
-    calc((var(--start) - var(--skip)) * var(--pace)) backwards;
+    calc((var(--start) + var(--wait)) * var(--pace)) backwards;
 }
 
 .bar:nth-of-type(2) {
@@ -84,7 +82,7 @@
 
 .last_drop {
   animation: land calc(1.05s * var(--pace))
-    calc((3.35s - var(--skip)) * var(--pace)) backwards;
+    calc((3.35s + var(--wait)) * var(--pace)) backwards;
 }
 
 .name {
@@ -92,7 +90,7 @@
   font-family: var(--bodyFont);
   font-size: 5.4px;
   animation: show calc(0.9s * var(--pace)) ease-out
-    calc((4.25s - var(--skip)) * var(--pace)) backwards;
+    calc((4.25s + var(--wait)) * var(--pace)) backwards;
 }
 
 @keyframes fall {
@@ -184,23 +182,23 @@
 }
 
 /* The logo is on top here. The copy, the element after it, waits for the last drop, then fades in with
-   the name, 2.5 seconds in: the first half second is skipped and the rest runs in two thirds of the
-   time. */
+   the name, 2.5 seconds in, its line already in place: the first half second is skipped and the rest runs in
+   two thirds of the time. */
 @media (max-width: 950px) {
   .box,
   .box + * {
-    --skip: 0.5s;
+    --wait: -0.5s;
     --pace: 0.667;
+  }
+
+  .box + * {
+    animation: appear calc(0.9s * var(--pace)) ease-out
+      calc((4.25s + var(--wait)) * var(--pace)) backwards;
   }
 
   .box {
     flex-basis: auto;
     width: 100%;
-  }
-
-  .box + * {
-    animation: appear calc(0.9s * var(--pace)) ease-out
-      calc((4.25s - var(--skip)) * var(--pace)) backwards;
   }
 
   .picture {
@@ -214,8 +212,83 @@
   }
 }
 
-/* Already played (PlayOnce.jsx): the finished logo and all the copy, at once. */
+/* The line under the headline's last sentence, always there where the logo is above it. */
+.underline {
+  padding-bottom: 0.06em;
+  background: linear-gradient(var(--raindrop), var(--raindrop)) no-repeat left
+    bottom / 100% 0.09em;
+}
+
+/* Beside the headline, the rain's line becomes the headline's underline. The first drop spreads into it, as
+   wide as the bars. Once they grow, it slides out from behind them to the start of the sentence, where the
+   underline takes over at the same width and grows to the end. */
+@media (min-width: 951px) {
+  .box {
+    flex-basis: var(--logoWidth);
+    /* The bars' feet are level with the bottom of the underline. */
+    padding-top: 1.89em;
+    /* Never in the way of the words under it. */
+    pointer-events: none;
+  }
+
+  .picture {
+    width: 100%;
+  }
+
+  .water {
+    animation: cross 2.25s 1.22s backwards;
+  }
+
+  /* Not shown here, but its animation still tells PlayOnce.jsx that the logo is finished. */
+  .name {
+    visibility: hidden;
+  }
+
+  .underline {
+    background-size: 100% 0.096em;
+    animation: take_over 2.85s 1.22s backwards;
+  }
+}
+
+/* The slide is in the drawing's units: from the logo's left edge to the headline's is 10.5em, and 8.1em is
+   56 of them. */
+@keyframes cross {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scaleX(0);
+    animation-timing-function: ease-out;
+  }
+  22%,
+  73% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(72.6px) scaleX(1);
+  }
+}
+
+/* Starts when the line arrives, 2.25s in, at its width: 8.1em at the hero's text size. */
+@keyframes take_over {
+  0%,
+  78.9% {
+    background-size: 0 0.096em;
+    animation-timing-function: step-end;
+  }
+  78.95% {
+    background-size: 3.31em 0.096em;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    background-size: 100% 0.096em;
+  }
+}
+
+/* Already played (PlayOnce.jsx): the finished logo, the line and all the copy, at once. */
 .finished *,
-.box.finished + * {
+.box.finished + *,
+.box.finished + * .underline {
   animation: none;
 }

@@ -1,8 +1,7 @@
 // One video: its picture as a button, replaced by the player when clicked. Nothing of the video, or of
 // YouTube's player, loads before that. Focus moves to the player, since the button it was on is gone.
-// With `file`, the site plays its own copy in the browser's player, with `picture` in front; otherwise
-// it is YouTube's video `id`, and `thumbnail` is the name of YouTube's picture file. It fills the width
-// it is given: `sizes` tells next/image what that is.
+// `picture` is one of the site's own images. With `file`, the site plays its own copy in the browser's player;
+// otherwise it is YouTube's video `id`. It fills the width it is given: `sizes` tells next/image what that is.
 "use client";
 
 import { useState } from "react";
@@ -19,14 +18,7 @@ function focusPlayer(player) {
   player?.focus();
 }
 
-export default function VideoPlayer({
-  id,
-  title,
-  thumbnail,
-  file,
-  picture,
-  sizes,
-}) {
+export default function VideoPlayer({ id, title, file, picture, sizes }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   if (isPlaying && file) {
@@ -63,7 +55,7 @@ export default function VideoPlayer({
       aria-label={`Play video: ${title}`}
     >
       <Image
-        src={picture ?? `https://i.ytimg.com/vi/${id}/${thumbnail}.jpg`}
+        src={picture}
         alt=""
         fill
         sizes={sizes}

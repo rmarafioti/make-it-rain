@@ -103,7 +103,7 @@
     grid-template-rows: 0fr;
     visibility: hidden;
     background-color: var(--bandBackground);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--lightBlue);
     box-shadow: var(--navShadow);
     /* The shadow shows only below the menu, never over the bar above it. */
     clip-path: inset(0 0 -40px 0);

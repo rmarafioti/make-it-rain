@@ -6,6 +6,14 @@ export const markPhoto = {
   height: 1254,
 };
 
+// In What working together looks like, shown as a circle.
+export const markWorkingPhoto = {
+  src: "/images/mark-working-together.jpg",
+  alt: "Mark Phinick smiling, in a white shirt",
+  width: 1000,
+  height: 1000,
+};
+
 // The old site's cover with its white background removed, so it suits both themes.
 export const bookCover = {
   src: "/images/book-cover.webp",

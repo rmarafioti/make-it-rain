@@ -1,5 +1,5 @@
-// Landing page, section 2: the win rate as its heading and Mark's experience, beside the client
-// logos.
+// Landing page, section 3: the win rate as its heading and Mark's experience, each with its
+// strongest words large, beside the client logos.
 import Image from "next/image";
 
 import Section from "@/app/_components/layout/Section";
@@ -7,6 +7,7 @@ import SplitRow from "@/app/_components/layout/SplitRow";
 import Stack from "@/app/_components/layout/Stack";
 import { CLIENT_LOGOS } from "@/app/_data/photos";
 
+import system from "@/app/_styling/design_system.module.css";
 import styles from "@/app/_styling/landing_page.module.css";
 
 // The logos' shapes differ, so each is shown at about the same area (in square pixels), not the same
@@ -32,16 +33,21 @@ export default function Proof() {
     <Section>
       <SplitRow>
         <Stack>
-          <h2>
-            One client recently reported a 70% win rate on deals I was involved
-            in, compared with their overall close rate of 40%.
+          <h2 className={`${system.subheader} ${styles.proof_point}`}>
+            One client recently reported a{" "}
+            <span className={styles.proof_highlight}>70% win rate</span> on
+            deals I was involved in, compared with their overall close rate of
+            40%.
           </h2>
+          <p className={`${system.subheader} ${styles.proof_point}`}>
+            <span className={styles.proof_highlight}>40+ years</span> in
+            enterprise software sales, including leading global teams at IBM and
+            HCL
+          </p>
           <p>
-            After 40+ years in enterprise software sales, including leading
-            global teams at IBM and HCL, I&apos;ve learned that experienced
-            coaching and a second set of eyes can make the difference between a
-            great quarter and a disappointing one. Here are some companies I
-            have worked with:
+            I&apos;ve learned that experienced coaching and a second set of eyes
+            can make the difference between a great quarter and a disappointing
+            one. Here are some companies I have worked with:
           </p>
         </Stack>
         <ul className={styles.logos}>

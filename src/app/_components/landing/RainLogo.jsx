@@ -1,5 +1,6 @@
-// The hero's picture: rain that turns into the logo in about five seconds (three where the copy is under
-// it), when the visitor first opens the page (PlayOnce.jsx). The first drop spreads
+// The hero's picture: rain that turns into the logo when the visitor first opens the
+// page (PlayOnce.jsx): in about five seconds beside the copy, where its line slides across to underline the headline, and in
+// three where the copy is under it and waits for it. The first drop spreads
 // into a line, four more splash onto it, the three bars grow out of it, then the last drop lands as
 // the logo's own and the site's name fades in. Only CSS moves it (rain_logo.module.css). Visitors who
 // ask for less motion see the finished logo at once.

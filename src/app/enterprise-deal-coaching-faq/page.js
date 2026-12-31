@@ -29,7 +29,7 @@ export default function FaqPage() {
           <QuestionBubbles className={styles.bubbles} />
           <FaqList faqs={FAQS} />
         </div>
-        <BookingButton>Schedule an Intro Conversation</BookingButton>
+        <BookingButton />
       </Section>
       <StructuredData data={faqStructuredData(FAQS)} />
     </main>

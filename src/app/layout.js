@@ -1,6 +1,8 @@
 // The root layout around every page: the navbar, the footer, the site's fonts, and the site-wide
 // metadata.
-// The RSS feed isn't linked while the CMS isn't wired in (docs/site.md, Quirks). The tab icons are icon.svg and favicon.ico.
+// The RSS feed isn't linked while the CMS isn't wired in (docs/site.md, Quirks). The icons are
+// icon.svg and favicon.ico for browser tabs, icon1.png for Android and search results, and apple-icon.png for
+// iPhones.
 import { Bitter, Libre_Franklin } from "next/font/google";
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/app/_data/site";
@@ -27,7 +29,8 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
-  // Shared links: each page's own title and description, with src/app/opengraph-image.jpg.
+  // Shared links: each page's own title and description, with the picture its
+  // opengraph-image.js draws.
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };

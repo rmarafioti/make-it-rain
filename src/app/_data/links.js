@@ -24,6 +24,10 @@ export const NAV_LINKS = [
   { href: "/#conversations", label: "Videos", sections: ["conversations"] },
   { href: "/blog", label: "Sales Insights", sections: ["blog"] },
   { href: "/#book", label: "My Book", sections: ["book"] },
-  { href: "/#meet-mark", label: "Meet Mark", sections: ["meet-mark"] },
+  {
+    href: "/#meet-mark",
+    label: "Meet Mark",
+    sections: ["meet-mark"],
+  },
   { href: FAQ_PATH, label: "FAQs", sections: [] },
 ];
